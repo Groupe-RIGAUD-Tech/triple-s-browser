@@ -58,17 +58,19 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - [x] **SBOM Transparency:** CycloneDX Software Bill of Materials (`sbom-v2.1.0.json`) published alongside SHA-256 checksums.
 - [x] **Windows Installer:** Dedicated Inno Setup installer (`installer_triple_s.exe`) with branded icon.
 
-### 🚧 v2.2.0 — Secure Updater, Turnkey B2B Kit & Native Packaging (Next Release)
+### 🚧 v2.2.0 — Hardened Signing, Secure Updater & Turnkey B2B Kit (Next Release)
+- [ ] **Canonicalized Envelopes (RFC 8785 JCS) & Key Epochs:** Enforce strict JSON Canonicalization (JCS), explicit domain separation, algorithm identifiers (`alg`), and `key_epoch` metadata in `registre.json.sig` and `sss-auth://` payloads to enable safe key rotation and prevent downgrade attacks.
 - [ ] **In-App Verified Updater:** One-click update download from the version alert dialog with automatic local SHA-256 integrity verification.
-- [ ] **Turnkey B2B Kit (`noeud_sss` & HTML-to-SSS Converter):** Reference port-1965 server kit and a one-command script to strip JS/trackers from existing HTML pages for instant `.sss` testing.
+- [ ] **Turnkey B2B Kit (`noeud_sss` & HTML-to-SSS Converter):** Reference port-1965 server kit (VPS-ready) and a one-command script to strip JS/trackers from existing HTML pages for instant `.sss` testing.
 - [ ] **2FA UX & Wayland Polish:** Highlighted 2FA input field in the consent dialog and smoother native Wayland fallback on Linux.
 - [ ] **Native Packaging:** `.AppImage` / `.deb` packages for Linux and EV code-signing for Windows.
+- [ ] **Anti-AI Agent Shield (Signed Requests):** Optional strict mode on `noeud_sss` (port 1965) requiring per-request hybrid signatures (unlocked once per session) to block autonomous scrapers, paired with mandatory 2FA human approval for any state-changing B2B action.
 
-### 🛡️ v3.0.0 — Post-Quantum Transport, Hardware & Decentralized Anchoring
+### 🛡️ v3.0.0 — Post-Quantum Transport, Hardware & Witnessed Registry
 - [ ] **Post-Quantum Transport Layer (Anti-HNDL):** Integrate **ML-KEM-768** key encapsulation directly into the `sss://` transport layer (port 1965) to protect recorded traffic against *Harvest Now, Decrypt Later* attacks, with zero RSA dependency.
 - [ ] **Post-Quantum FIDO2 / CTAP2 USB Key Integration:** Hardware-backed **ML-DSA-65** signatures and **ML-KEM-768** key encapsulation on open-source USB microcontrollers.
+- [ ] **Witnessed Append-Only Registry & Merkle Batching:** Replace monolithic anchoring with an append-only witnessed log (independent checkpoint observers) and Merkle-tree batching to optimize **ML-DSA-65** (3,309-byte) signature storage across replicated nodes.
 - [ ] **Real-World Hardware Benchmarking:** Publish reproducible signing/encapsulation CPU cycle and latency benchmarks for `noeud_sss` servers and USB microcontrollers.
-- [ ] **Decentralized Static Node Replication & Anchoring:** Replicate signed static HTML/CSS files across decentralized nodes and anchor `.sss` registry state cryptographically.
 ---
 
 ## Core Engineering Challenges (Where We Need Help)
