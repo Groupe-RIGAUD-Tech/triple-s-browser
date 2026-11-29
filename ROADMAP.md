@@ -7,7 +7,7 @@ The modern web has drifted away from its original purpose: sharing information s
 
 ---
 
-## Current Status (v2.1.0 — Public Release)
+## Current Status (v2.2.0 — Public Release)
 Triple S is an operational, cross-platform B2B browser and protocol for **Windows (64-bit)** and **Linux (x64)**.
 
 **What works today:**
@@ -15,10 +15,11 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - Native post-quantum passwordless authentication (`sss-auth://`) using hybrid **Ed25519 + ML-DSA-65 (NIST FIPS 204)** dual signatures, **TOTP 2FA with offline QR code enrollment (`segno`)**, and one-time anti-replay nonces.
 - Local encrypted vault (`.identite_sss.vault`, **Argon2id + AES-256-GCM**, 12-char min. passphrase) with per-domain key derivation and automatic RAM locking after every action.
 - 4 sovereign B2B workflows in the built-in Client Portal Demo: Cryptographic Registration, 2FA Login with granular consent, Zero-Spam Company Contact, and Signed Purchase Validation (`0.00 EUR` simulation).
-- Sovereign remote registry (`registre.json` + **ML-DSA-65 cryptographic signature `registre.json.sig`**) mapping `.sss` domains to verified corporate legal IDs (SIRET, EU VAT, Swiss UID, D-U-N-S) with permanent B2B Trust Banner and Zero-JS Directory (`sss://annuaire.sss`).
+- Sovereign remote registry (`registre.json` + **RFC 8785 / ML-DSA-65 signed envelope `registre_v2.json.sig`** with anti-downgrade `key_epoch`) mapping `.sss` domains to verified corporate legal IDs (SIRET, EU VAT, Swiss UID, D-U-N-S) with permanent B2B Trust Banner and Zero-JS Directory (`sss://annuaire.sss`).
+- Client-side post-quantum site integrity via standalone **`sss_pack.py`** CLI tool (`sss-manifest.json` + ML-DSA-65 signature) and bit-exact **SHA-256** verification in the browser before rendering.
 - Hybrid `https_statique` hosting mode with automatic `<base href>` injection and built-in Zero-JS `.sss` domain reservation template.
 - Unified bilingual UI (**FR / EN**) with OS locale detection and single-button toolbar switcher (`🌐 FR / EN`).
-- Verifiable pre-built **Windows 64-bit Installer (Inno Setup)** and **Linux x64 binary**, published with **SHA-256 checksums** and a **CycloneDX SBOM (`sbom-v2.1.0.json`)**.
+- Verifiable pre-built **Windows 64-bit Installer (Inno Setup)** and **Linux x64 binary**, published with **SHA-256 checksums** and a **CycloneDX SBOM**.
 
 **Known limitations (honest list):**
 - Windows installer is not yet EV code-signed (triggers Windows SmartScreen).
@@ -58,8 +59,11 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - [x] **SBOM Transparency:** CycloneDX Software Bill of Materials (`sbom-v2.1.0.json`) published alongside SHA-256 checksums.
 - [x] **Windows Installer:** Dedicated Inno Setup installer (`installer_triple_s.exe`) with branded icon.
 
-### 🚧 v2.2.0 — Hardened Signing, Secure Updater & Turnkey B2B Kit (Next Release)
-- [ ] **Canonicalized Envelopes (RFC 8785 JCS) & Key Epochs:** Enforce strict JSON Canonicalization (JCS), explicit domain separation, algorithm identifiers (`alg`), and `key_epoch` metadata in `registre.json.sig` and `sss-auth://` payloads to enable safe key rotation and prevent downgrade attacks.
+### ✅ v2.2.0 — Hardened Signing & Client Site Manifests (Shipped)
+- [x] **Canonicalized Envelopes (RFC 8785 JCS) & Key Epochs:** Enforced strict JSON Canonicalization (JCS), explicit domain separation, algorithm identifiers (`alg`), and `key_epoch` metadata in `registre_v2.json.sig` to enable safe key rotation and prevent downgrade attacks.
+- [x] **Signed Client Site Manifests (`sss_pack.py` & `sss-manifest.json`):** Standalone CLI tool allowing businesses to sign their static `dist/` folders with ML-DSA-65 (30-day validity), paired with bit-exact SHA-256 verification in the browser before rendering.
+
+### 🚧 v2.3.0 — Secure Updater, Turnkey B2B Kit & Packaging (Next Release)
 - [ ] **In-App Verified Updater:** One-click update download from the version alert dialog with automatic local SHA-256 integrity verification.
 - [ ] **Turnkey B2B Kit (`noeud_sss` & HTML-to-SSS Converter):** Reference port-1965 server kit (VPS-ready) and a one-command script to strip JS/trackers from existing HTML pages for instant `.sss` testing.
 - [ ] **2FA UX & Wayland Polish:** Highlighted 2FA input field in the consent dialog and smoother native Wayland fallback on Linux.
