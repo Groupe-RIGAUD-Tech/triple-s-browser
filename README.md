@@ -1,6 +1,6 @@
 # 🛡️ Triple S Browser (`sss://`) — Sovereign Static Web & Post-Quantum Identity
 
-[![Version](https://img.shields.io/badge/Version-2.1.0-D4AF37?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
+[![Version](https://img.shields.io/badge/Version-2.2.0-D4AF37?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20(64--bit)-202124?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
 [![Security](https://img.shields.io/badge/Security-Zero--JS%20%7C%20Ed25519%20%2B%20ML--DSA--65-D4AF37?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/License-Source--Available-1e293b?style=for-the-badge)](LICENSE)
@@ -16,12 +16,13 @@
 
 Contrairement aux navigateurs classiques qui exécutent des milliers de lignes de code dynamique à chaque visite, Triple S applique une règle architecturale stricte : **zéro JavaScript, zéro plugin, zéro cookie et zéro exécutable sur les domaines `sss://`**.
 
-### Nouveautés & Caractéristiques Clés (V2.1.0)
+### Nouveautés & Caractéristiques Clés (V2.2.0)
+- **Enveloppes Signées RFC 8785 & Manifestes Clients (`sss_pack.py`) :** Canonicalisation stricte **RFC 8785 (JCS)** avec protection anti-rétrogradation (`key_epoch`), signature post-quantique des sites clients (`sss-manifest.json`) et vérification **SHA-256** au bit près avant affichage.
 - **Authentification Post-Quantique Native (`sss-auth://`) :** Connexion sans mot de passe par double signature cryptographique **Ed25519 + ML-DSA-65 (standard NIST FIPS 204)**, **2FA TOTP avec enrôlement par QR Code hors-ligne (`segno`)** et nonce anti-rejeu.
-- **Registre Souverain Signé (`registre.json.sig`) :** Vérification cryptographique **ML-DSA-65** du registre officiel `.sss` pour empêcher toute altération, avec résolution par identifiant légal (SIRET, TVA UE, UID, D-U-N-S) et annuaire statique `sss://annuaire.sss`.
+- **Registre Souverain Signé (`registre_v2.json.sig`) :** Vérification cryptographique **ML-DSA-65** du registre officiel `.sss` pour empêcher toute altération, avec résolution par identifiant légal (SIRET, TVA UE, UID, D-U-N-S) et annuaire statique `sss://annuaire.sss`.
 - **Coffre Chiffré Local (`.identite_sss.vault`) :** Clé maître 256 bits et coordonnées chiffrées localement (**Argon2id + AES-256-GCM**), dérivation de clés unique par domaine et verrouillage automatique en RAM après chaque action.
 - **4 Parcours B2B Souverains (Espace Client Démo) :** Inscription cryptographique, Connexion double facteur avec consentement granulaire, Contact entreprise zéro-spam et Validation d'achat signée (simulation `0.00 EUR`).
-- **Transparence & Intégrité :** Installeur Windows dédié (Inno Setup), binaire Linux x64, empreintes **SHA-256** et **SBOM CycloneDX (`sbom-v2.1.0.json`)** publiés à chaque version.
+- **Transparence & Intégrité :** Installeur Windows dédié (Inno Setup), binaire Linux x64, empreintes **SHA-256** et **SBOM CycloneDX** publiés à chaque version.
 - **Architecture *Zero-Knowledge* :** Zéro base de données centrale. Aucune clé privée ni donnée personnelle n'est collectée par l'éditeur.
 
 ### Architecture Cryptographique, Spécifications & Modèle de Menaces
@@ -40,17 +41,20 @@ Triple S distingue strictement **authentification/intégrité** et **chiffrement
 ```text
 [Navigateur Triple S]
    │
-   ├── 1. Télécharge registre.json + registre.json.sig
+   ├── 1. Télécharge registre.json + registre_v2.json.sig
    │      └── Vérifie l'enveloppe (RFC 8785 + ML-DSA-65 + key_epoch anti-downgrade)
    │
    ├── 2. Résout le domaine .sss (SIRET / ID légal + mode https_statique ou noeud_sss:1965)
    │
    ├── 3. Récupère la page statique (Zéro-JS / Zéro-Cookie)
-   │      └── (v2.2) Vérifie sss-manifest.json.sig + SHA-256 du fichier
+   │      └── Vérifie sss-manifest.json.sig + SHA-256 du fichier
    │
    └── 4. Si lien sss-auth:// → Déverrouille le coffre local → Signe (Ed25519 + ML-DSA-65) + 2FA TOTP
 ```
-#### 4. Format des enveloppes signées (registre.json.sig / sss-manifest.json.sig)Les signatures reposent sur la canonicalisation stricte RFC 8785 (JCS) avec séparation de domaine et contrôle d'époque anti-rétrogradation :JSON{
+#### 4. Format des enveloppes signées (`registre_v2.json.sig` / `sss-manifest.json.sig`)
+Les signatures reposent sur la canonicalisation stricte **RFC 8785 (JCS)** avec séparation de domaine et contrôle d'époque anti-rétrogradation :
+```json
+{
   "schema_version": "2.2",
   "domain": "sss-registry-v2",
   "alg": "ML-DSA-65",
@@ -58,6 +62,7 @@ Triple S distingue strictement **authentification/intégrité** et **chiffrement
   "payload_sha256": "<sha256_du_json_canonicalise>",
   "signature": "<signature_ML_DSA_65_hex>"
 }
+```
 
 #### 5. État réel : Implémenté vs Prévu
 | Composant | Statut |
@@ -65,15 +70,22 @@ Triple S distingue strictement **authentification/intégrité** et **chiffrement
 | Rendu Zéro-JS / Zéro-Cookie & protocole `sss://` (port 1965) | **Implémenté (v2.1)** |
 | Coffre local Argon2id + AES-256-GCM & `sss-auth://` (Ed25519 + ML-DSA-65 + TOTP) | **Implémenté (v2.1)** |
 | Registre signé ML-DSA-65 + SBOM CycloneDX + SHA-256 | **Implémenté (v2.1)** |
-| Enveloppe RFC 8785, `key_epoch` anti-downgrade & outil client `sss_pack.py` | **En intégration (v2.2)** |
+| Enveloppe RFC 8785, `key_epoch` anti-downgrade & outil client `sss_pack.py` | **Implémenté (v2.2)** |
 | Transport natif hybride ML-KEM-768, clé matérielle FIDO2 PQC & ancrage décentralisé | **Prévu (v3.0)** |
 
-#### 6. Modèle de menaces, limites connues & auditCe que Triple S réduit drastiquement : attaques XSS/CSRF, pistage tiers, vol de mots de passe, falsification du registre ou altération silencieuse d'un site statique.Limites actuelles : le transport natif port 1965 n'est pas encore chiffré en ML-KEM-768 (prévu en v3.0) ; la sécurité du coffre local repose sur l'intégrité du système d'exploitation hôte.Audit externe : aucun audit cryptographique tiers indépendant n'a encore été réalisé. Le code est publié en Source-Available précisément pour permettre la revue publique et préparer un futur audit externe.
+###6. Modèle de menaces, limites connues & audit
+Ce que Triple S réduit drastiquement : attaques XSS/CSRF, pistage tiers, vol de mots de passe, falsification du registre ou altération silencieuse d'un site statique.
+
+Limites actuelles : le transport natif port 1965 n'est pas encore chiffré en ML-KEM-768 (prévu en v3.0) ; la sécurité du coffre local repose sur l'intégrité du système d'exploitation hôte.
+
+Audit externe : aucun audit cryptographique tiers indépendant n'a encore été réalisé. Le code est publié en Source-Available précisément pour permettre la revue publique et préparer un futur audit externe.
 
 ### Feuille de Route (Roadmap)
-- **v2.1 (Actuelle) :** Registre signé ML-DSA-65, QR Code 2FA hors-ligne, installeur Windows dédié et publication du SBOM CycloneDX.
-- **v2.2 :** Mise à jour intégrée avec vérification SHA-256, kit B2B clé en main (`noeud_sss` + convertisseur HTML-to-SSS) et paquets natifs (`.AppImage` / `.deb`).
-- **v3.0 :** Clé matérielle USB FIDO2/CTAP2 post-quantique, réplication décentralisée de nœuds statiques et ancrage cryptographique du registre `.sss`.
+v2.1 : Registre signé ML-DSA-65, QR Code 2FA hors-ligne, installeur Windows dédié et publication du SBOM CycloneDX.
+
+v2.2 (Actuelle) : Enveloppes RFC 8785, protection anti-downgrade (key_epoch), outil client sss_pack.py et vérification d'intégrité sss-manifest.json.
+
+v3.0 : Transport natif hybride ML-KEM-768, clé matérielle USB FIDO2/CTAP2 post-quantique, réplication décentralisée de nœuds statiques et ancrage cryptographique du registre .sss.
 
 ### Téléchargement & Installation
 Téléchargez les binaires vérifiés (installeur Windows 64-bit `installer_triple_s.exe` et binaire Linux x64 `TripleS-Browser-v2.1.0-linux-x64`, avec empreintes SHA-256 et SBOM) :  
@@ -106,21 +118,29 @@ Ce projet est distribué sous licence **Source-Available** (voir le fichier [`LI
 
 Unlike conventional browsers that execute complex dynamic code on every page load, Triple S enforces a strict architectural rule: **zero JavaScript, zero plugins, zero cookies, and zero executables on `sss://` domains**.
 
-### Core Features (V2.1.0)
+### Core Features (V2.2.0)
+RFC 8785 Signed Envelopes & Client Manifests (sss_pack.py): Strict RFC 8785 (JCS) canonicalization with anti-downgrade key_epoch enforcement, post-quantum client site signing (sss-manifest.json), and bit-exact SHA-256 verification before rendering.
 
-* **Native Post-Quantum Authentication (`sss-auth://`):** Passwordless authentication powered by hybrid **Ed25519 + ML-DSA-65 (NIST FIPS 204)** dual signatures, **TOTP 2FA with offline QR code enrollment (`segno`)**, and one-time anti-replay nonces.
-* **ML-DSA-65 Signed Registry (`registre.json.sig`):** Post-quantum cryptographic verification of the official `.sss` registry to prevent tampering, mapping domains to verified corporate legal IDs (SIRET, EU VAT, UID, D-U-N-S) with the built-in `sss://annuaire.sss` directory.
-* **Local Encrypted Vault (`.identite_sss.vault`):** 256-bit master key and user profile encrypted locally (**Argon2id + AES-256-GCM**), per-domain key derivation, and automatic RAM locking after every action.
-* **4 Sovereign B2B Workflows (Client Portal Demo):** Cryptographic registration, 2FA login with granular consent, zero-spam company contact, and signed purchase validation (`0.00 EUR` simulation).
-* **Supply-Chain Transparency:** Dedicated Windows 64-bit Installer (Inno Setup), Linux x64 binary, **SHA-256** checksums, and a **CycloneDX SBOM (`sbom-v2.1.0.json`)** published with every release.
-* **Zero-Knowledge Architecture:** Zero central database. Groupe RIGAUD Tech never collects or stores private keys or personal data.
+Native Post-Quantum Authentication (sss-auth://): Passwordless authentication powered by hybrid Ed25519 + ML-DSA-65 (NIST FIPS 204) dual signatures, TOTP 2FA with offline QR code enrollment (segno), and one-time anti-replay nonces.
+
+ML-DSA-65 Signed Registry (registre_v2.json.sig): Post-quantum cryptographic verification of the official .sss registry to prevent tampering, mapping domains to verified corporate legal IDs (SIRET, EU VAT, UID, D-U-N-S) with the built-in sss://annuaire.sss directory.
+
+Local Encrypted Vault (.identite_sss.vault): 256-bit master key and user profile encrypted locally (Argon2id + AES-256-GCM), per-domain key derivation, and automatic RAM locking after every action.
+
+4 Sovereign B2B Workflows (Client Portal Demo): Cryptographic registration, 2FA login with granular consent, zero-spam company contact, and signed purchase validation (0.00 EUR simulation).
+
+Supply-Chain Transparency: Dedicated Windows 64-bit Installer (Inno Setup), Linux x64 binary, SHA-256 checksums, and a CycloneDX SBOM published with every release.
+
+Zero-Knowledge Architecture: Zero central database. Groupe RIGAUD Tech never collects or stores private keys or personal data.
 
 ### Cryptographic Architecture, Specifications & Threat Model
 
-#### 1. Why ML-DSA-65 (and the Role of ML-KEM)
-Triple S strictly separates **authentication/integrity** from **transport encryption**:
-- **ML-DSA-65 (NIST FIPS 204) + Ed25519:** used today for **digital signatures** (sovereign registry, `sss-auth://` login, and site manifests). Zero RSA dependency.
-- **ML-KEM-768 (NIST FIPS 203):** post-quantum **key exchange** planned for native TCP port 1965 transport encryption in **v3.0**. In v2.x, `https_statique` sites rely on the host's TLS for transport while enforcing application-layer integrity via ML-DSA-65 signatures.
+### 1. Why ML-DSA-65 (and the Role of ML-KEM)
+Triple S strictly separates authentication/integrity from transport encryption:
+
+ML-DSA-65 (NIST FIPS 204) + Ed25519: used today for digital signatures (sovereign registry, sss-auth:// login, and site manifests). Zero RSA dependency.
+
+ML-KEM-768 (NIST FIPS 203): post-quantum key exchange planned for native TCP port 1965 transport encryption in v3.0. In v2.x, https_statique sites rely on the host's TLS for transport while enforcing application-layer integrity via ML-DSA-65 signatures.
 
 #### 2. Key Composition & Cryptographic Libraries
 - **Registry Master Key / Client Manifests:** asymmetric **ML-DSA-65** key pair (public key pinned/referenced in hex, private key kept offline).
@@ -142,7 +162,8 @@ Triple S strictly separates **authentication/integrity** from **transport encryp
    │
    └── 4. On sss-auth:// link → Unlocks local vault → Signs (Ed25519 + ML-DSA-65) + TOTP 2FA
 ```
-#### 4. Signed Envelope Format (registre.json.sig / sss-manifest.json.sig)Signatures use strict RFC 8785 (JCS) canonicalization with domain separation and anti-downgrade epoch checks:JSON{
+#### 4. Signed Envelope Format (registre.json.sig / sss-manifest.json.sig)Signatures use strict RFC 8785 (JCS) canonicalization with domain separation and anti-downgrade epoch checks:
+```JSON{
   "schema_version": "2.2",
   "domain": "sss-registry-v2",
   "alg": "ML-DSA-65",
@@ -150,6 +171,7 @@ Triple S strictly separates **authentication/integrity** from **transport encryp
   "payload_sha256": "<sha256_of_canonical_json>",
   "signature": "<ML_DSA_65_signature_hex>"
 }
+```
 
 #### 5. Implementation Status: Live vs Planned
 | Component | Status |
@@ -157,16 +179,22 @@ Triple S strictly separates **authentication/integrity** from **transport encryp
 | Zero-JS / Zero-Cookie rendering & `sss://` protocol (port 1965) | **Implemented (v2.1)** |
 | Local Argon2id + AES-256-GCM vault & `sss-auth://` (Ed25519 + ML-DSA-65 + TOTP) | **Implemented (v2.1)** |
 | ML-DSA-65 signed registry + CycloneDX SBOM + SHA-256 checksums | **Implemented (v2.1)** |
-| RFC 8785 envelope, anti-downgrade `key_epoch` & client `sss_pack.py` tool | **In Progress (v2.2)** |
+| RFC 8785 envelope, anti-downgrade `key_epoch` & client `sss_pack.py` tool | **Implemented (v2.2)** |
 | Native hybrid ML-KEM-768 transport, PQC FIDO2 USB key & decentralized anchoring | **Planned (v3.0)** |
   
-#### 6. Threat Model, Known Limitations & Audit StatusMitigated threats: XSS/CSRF attacks, third-party tracking, password reuse/theft, registry tampering, and silent defacement of static sites.Current limitations: native port 1965 transport does not yet include ML-KEM-768 encryption (planned for v3.0); local vault security assumes an uncompromised host OS.External audit: no independent third-party cryptographic audit has been conducted yet. Source code is published as Source-Available to welcome public review and prepare for a formal external audit.
+#### 6. Threat Model, Known Limitations & Audit Status
+Mitigated threats: XSS/CSRF attacks, third-party tracking, password reuse/theft, registry tampering, and silent defacement of static sites.
+
+Current limitations: native port 1965 transport does not yet include ML-KEM-768 encryption (planned for v3.0); local vault security assumes an uncompromised host OS.
+
+External audit: no independent third-party cryptographic audit has been conducted yet. Source code is published as Source-Available to welcome public review and prepare for a formal external audit.
    
 ### Roadmap
+v2.1: ML-DSA-65 signed registry, offline 2FA QR code enrollment, dedicated Windows installer, and CycloneDX SBOM.
 
-* **v2.1 (Current):** ML-DSA-65 signed registry, offline 2FA QR code enrollment, dedicated Windows installer, and CycloneDX SBOM.
-* **v2.2:** In-app SHA-256 verified updater, turnkey B2B kit (`noeud_sss` + HTML-to-SSS converter), and native Linux packages (`.AppImage` / `.deb`).
-* **v3.0:** Post-quantum FIDO2/CTAP2 hardware USB key integration, decentralized static node replication, and cryptographic registry anchoring.
+v2.2 (Current): RFC 8785 signed envelopes, anti-downgrade key_epoch checks, standalone sss_pack.py CLI tool, and sss-manifest.json integrity verification.
+
+v3.0: Native hybrid ML-KEM-768 transport, post-quantum FIDO2/CTAP2 hardware USB key integration, decentralized static node replication, and cryptographic registry anchoring.
 
 ### Download & Installation
 
