@@ -24,6 +24,52 @@ Contrairement aux navigateurs classiques qui exécutent des milliers de lignes d
 - **Transparence & Intégrité :** Installeur Windows dédié (Inno Setup), binaire Linux x64, empreintes **SHA-256** et **SBOM CycloneDX (`sbom-v2.1.0.json`)** publiés à chaque version.
 - **Architecture *Zero-Knowledge* :** Zéro base de données centrale. Aucune clé privée ni donnée personnelle n'est collectée par l'éditeur.
 
+### Architecture Cryptographique, Spécifications & Modèle de Menaces
+
+#### 1. Pourquoi ML-DSA-65 (et rôle de ML-KEM)
+Triple S distingue strictement **authentification/intégrité** et **chiffrement du transport** :
+- **ML-DSA-65 (NIST FIPS 204) + Ed25519 :** utilisés dès aujourd'hui pour la **signature** (registre souverain, authentification `sss-auth://` et manifestes de sites). Aucune dépendance à RSA.
+- **ML-KEM-768 (NIST FIPS 203) :** algorithme d'**échange de clés** prévu pour le chiffrement natif du transport sur le port 1965 en **v3.0**. En v2.x, les sites en mode `https_statique` s'appuient sur le TLS de l'hébergeur pour le transport, tout en garantissant l'intégrité applicative par signature ML-DSA-65.
+
+#### 2. Composition des clés & Primitives utilisées
+- **Clé maître du registre / Manifestes client :** paire asymétrique **ML-DSA-65** (clé publique embarquée/référencée en hexadécimal, clé privée conservée hors-ligne).
+- **Identité utilisateur (`sss-auth://`) :** double paire **Ed25519 + ML-DSA-65** dérivée par domaine, protégée localement dans `.identite_sss.vault` par **Argon2id** (dérivation de mot de passe) et **AES-256-GCM** (chiffrement authentifié).
+- **Bibliothèques Python principales :** `dilithium-py` (ML-DSA-65), `jcs` (canonicalisation JSON RFC 8785), `segno` (QR Codes 2FA hors-ligne), `PyQt6` / `QtWebEngine` (moteur de rendu avec JavaScript et plugins désactivés).
+
+#### 3. Flux de vérification (`sss://`)
+```text
+[Navigateur Triple S]
+   │
+   ├── 1. Télécharge registre.json + registre.json.sig
+   │      └── Vérifie l'enveloppe (RFC 8785 + ML-DSA-65 + key_epoch anti-downgrade)
+   │
+   ├── 2. Résout le domaine .sss (SIRET / ID légal + mode https_statique ou noeud_sss:1965)
+   │
+   ├── 3. Récupère la page statique (Zéro-JS / Zéro-Cookie)
+   │      └── (v2.2) Vérifie sss-manifest.json.sig + SHA-256 du fichier
+   │
+   └── 4. Si lien sss-auth:// → Déverrouille le coffre local → Signe (Ed25519 + ML-DSA-65) + 2FA TOTP
+```
+#### 4. Format des enveloppes signées (registre.json.sig / sss-manifest.json.sig)Les signatures reposent sur la canonicalisation stricte RFC 8785 (JCS) avec séparation de domaine et contrôle d'époque anti-rétrogradation :JSON{
+  "schema_version": "2.2",
+  "domain": "sss-registry-v2",
+  "alg": "ML-DSA-65",
+  "key_epoch": 1,
+  "payload_sha256": "<sha256_du_json_canonicalise>",
+  "signature": "<signature_ML_DSA_65_hex>"
+}
+
+#### 5. État réel : Implémenté vs Prévu
+| Composant | Statut |
+| :--- | :--- |
+| Rendu Zéro-JS / Zéro-Cookie & protocole `sss://` (port 1965) | **Implémenté (v2.1)** |
+| Coffre local Argon2id + AES-256-GCM & `sss-auth://` (Ed25519 + ML-DSA-65 + TOTP) | **Implémenté (v2.1)** |
+| Registre signé ML-DSA-65 + SBOM CycloneDX + SHA-256 | **Implémenté (v2.1)** |
+| Enveloppe RFC 8785, `key_epoch` anti-downgrade & outil client `sss_pack.py` | **En intégration (v2.2)** |
+| Transport natif hybride ML-KEM-768, clé matérielle FIDO2 PQC & ancrage décentralisé | **Prévu (v3.0)** |
+
+#### 6. Modèle de menaces, limites connues & auditCe que Triple S réduit drastiquement : attaques XSS/CSRF, pistage tiers, vol de mots de passe, falsification du registre ou altération silencieuse d'un site statique.Limites actuelles : le transport natif port 1965 n'est pas encore chiffré en ML-KEM-768 (prévu en v3.0) ; la sécurité du coffre local repose sur l'intégrité du système d'exploitation hôte.Audit externe : aucun audit cryptographique tiers indépendant n'a encore été réalisé. Le code est publié en Source-Available précisément pour permettre la revue publique et préparer un futur audit externe.
+
 ### Feuille de Route (Roadmap)
 - **v2.1 (Actuelle) :** Registre signé ML-DSA-65, QR Code 2FA hors-ligne, installeur Windows dédié et publication du SBOM CycloneDX.
 - **v2.2 :** Mise à jour intégrée avec vérification SHA-256, kit B2B clé en main (`noeud_sss` + convertisseur HTML-to-SSS) et paquets natifs (`.AppImage` / `.deb`).
@@ -48,7 +94,7 @@ Les **1 000 premiers noms de domaine `.sss` sont attribués gratuitement la prem
 
 ### Licence & Propriété Intellectuelle
 
-Ce projet est distribué sous licence **Source-Available** (voir le fichier [`LICENSE`](https://www.google.com/search?q=LICENSE)) et protégé par un **dépôt e-Soleau auprès de l'INPI**. Le code est ouvert à l'audit de sécurité ; toute copie ou exploitation commerciale sans autorisation écrite est interdite.
+Ce projet est distribué sous licence **Source-Available** (voir le fichier [`LICENSE`](LICENSE)) et protégé par un **dépôt e-Soleau auprès de l'INPI**. Le code est ouvert à l'audit de sécurité ; toute copie ou exploitation commerciale sans autorisation écrite est interdite.
 
 ---
 
@@ -69,6 +115,53 @@ Unlike conventional browsers that execute complex dynamic code on every page loa
 * **Supply-Chain Transparency:** Dedicated Windows 64-bit Installer (Inno Setup), Linux x64 binary, **SHA-256** checksums, and a **CycloneDX SBOM (`sbom-v2.1.0.json`)** published with every release.
 * **Zero-Knowledge Architecture:** Zero central database. Groupe RIGAUD Tech never collects or stores private keys or personal data.
 
+### Cryptographic Architecture, Specifications & Threat Model
+
+#### 1. Why ML-DSA-65 (and the Role of ML-KEM)
+Triple S strictly separates **authentication/integrity** from **transport encryption**:
+- **ML-DSA-65 (NIST FIPS 204) + Ed25519:** used today for **digital signatures** (sovereign registry, `sss-auth://` login, and site manifests). Zero RSA dependency.
+- **ML-KEM-768 (NIST FIPS 203):** post-quantum **key exchange** planned for native TCP port 1965 transport encryption in **v3.0**. In v2.x, `https_statique` sites rely on the host's TLS for transport while enforcing application-layer integrity via ML-DSA-65 signatures.
+
+#### 2. Key Composition & Cryptographic Libraries
+- **Registry Master Key / Client Manifests:** asymmetric **ML-DSA-65** key pair (public key pinned/referenced in hex, private key kept offline).
+- **User Identity (`sss-auth://`):** hybrid **Ed25519 + ML-DSA-65** per-domain derived keys, stored locally in `.identite_sss.vault` encrypted with **Argon2id** and **AES-256-GCM**.
+- **Core Python Libraries:** `dilithium-py` (ML-DSA-65), `jcs` (RFC 8785 JSON Canonicalization), `segno` (offline 2FA QR codes), `PyQt6` / `QtWebEngine` (rendering engine with JavaScript and plugins disabled).
+
+#### 3. Verification Flow (`sss://`)
+
+```text
+[Triple S Browser]
+   │
+   ├── 1. Fetches registre.json + registre.json.sig
+   │      └── Verifies signed envelope (RFC 8785 + ML-DSA-65 + anti-downgrade key_epoch)
+   │
+   ├── 2. Resolves .sss domain (Legal ID + https_statique or noeud_sss:1965 mode)
+   │
+   ├── 3. Loads static page (Zero-JS / Zero-Cookie)
+   │      └── (v2.2) Verifies sss-manifest.json.sig + file SHA-256
+   │
+   └── 4. On sss-auth:// link → Unlocks local vault → Signs (Ed25519 + ML-DSA-65) + TOTP 2FA
+```
+#### 4. Signed Envelope Format (registre.json.sig / sss-manifest.json.sig)Signatures use strict RFC 8785 (JCS) canonicalization with domain separation and anti-downgrade epoch checks:JSON{
+  "schema_version": "2.2",
+  "domain": "sss-registry-v2",
+  "alg": "ML-DSA-65",
+  "key_epoch": 1,
+  "payload_sha256": "<sha256_of_canonical_json>",
+  "signature": "<ML_DSA_65_signature_hex>"
+}
+
+#### 5. Implementation Status: Live vs Planned
+| Component | Status |
+| :--- | :--- |
+| Zero-JS / Zero-Cookie rendering & `sss://` protocol (port 1965) | **Implemented (v2.1)** |
+| Local Argon2id + AES-256-GCM vault & `sss-auth://` (Ed25519 + ML-DSA-65 + TOTP) | **Implemented (v2.1)** |
+| ML-DSA-65 signed registry + CycloneDX SBOM + SHA-256 checksums | **Implemented (v2.1)** |
+| RFC 8785 envelope, anti-downgrade `key_epoch` & client `sss_pack.py` tool | **In Progress (v2.2)** |
+| Native hybrid ML-KEM-768 transport, PQC FIDO2 USB key & decentralized anchoring | **Planned (v3.0)** |
+  
+#### 6. Threat Model, Known Limitations & Audit StatusMitigated threats: XSS/CSRF attacks, third-party tracking, password reuse/theft, registry tampering, and silent defacement of static sites.Current limitations: native port 1965 transport does not yet include ML-KEM-768 encryption (planned for v3.0); local vault security assumes an uncompromised host OS.External audit: no independent third-party cryptographic audit has been conducted yet. Source code is published as Source-Available to welcome public review and prepare for a formal external audit.
+   
 ### Roadmap
 
 * **v2.1 (Current):** ML-DSA-65 signed registry, offline 2FA QR code enrollment, dedicated Windows installer, and CycloneDX SBOM.
@@ -97,7 +190,7 @@ The **first 1,000 `.sss` domain names are granted free of charge for the first y
 
 ### License & Intellectual Property
 
-This project is distributed under a **Source-Available** license (see [`LICENSE`](https://www.google.com/search?q=LICENSE)) and protected by an **INPI e-Soleau filing**. Source code is open for security auditing; commercial use or redistribution without prior written permission is prohibited.
+This project is distributed under a **Source-Available** license (see [`LICENSE`](LICENSE)) and protected by an **INPI e-Soleau filing**. Source code is open for security auditing; commercial use or redistribution without prior written permission is prohibited.
 
 ---
 
