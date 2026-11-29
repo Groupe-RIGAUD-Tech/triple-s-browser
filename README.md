@@ -196,6 +196,3 @@ This project is distributed under a **Source-Available** license (see [`LICENSE`
 
 **Édité par / Published by:** Groupe RIGAUD Tech SASU — Sophia Antipolis, France
 
-```
-
-```
