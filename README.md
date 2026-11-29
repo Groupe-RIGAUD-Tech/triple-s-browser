@@ -93,8 +93,8 @@ Téléchargez les binaires vérifiés (installeur Windows 64-bit `installer_trip
 
 *Note Linux (Ubuntu / Wayland) :*
 ```bash
-chmod +x TripleS-Browser-v2.1.0-linux-x64
-QT_QPA_PLATFORM=xcb ./TripleS-Browser-v2.1.0-linux-x64
+chmod +x TripleS-Browser-v2.2.0-linux-x64
+QT_QPA_PLATFORM=xcb ./TripleS-Browser-v2.2.0-linux-x64
 
 ```
 
@@ -205,8 +205,8 @@ Download the verifiable binaries (Windows 64-bit installer `installer_triple_s.e
 *Linux Note (Ubuntu / Wayland):*
 
 ```bash
-chmod +x TripleS-Browser-v2.1.0-linux-x64
-QT_QPA_PLATFORM=xcb ./TripleS-Browser-v2.1.0-linux-x64
+chmod +x TripleS-Browser-v2.2.0-linux-x64
+QT_QPA_PLATFORM=xcb ./TripleS-Browser-v2.2.0-linux-x64
 
 ```
 
