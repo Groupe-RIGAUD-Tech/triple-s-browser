@@ -98,6 +98,7 @@ v3.0 : Transport natif hybride ML-KEM-768, clé matérielle USB FIDO2/CTAP2 post
 Téléchargez les binaires vérifiés (installeur Windows 64-bit `installer_triple_s.exe` et binaire Linux x64 `TripleS-Browser-v2.3.0-linux-x64`, avec empreintes SHA-256 et SBOM) :  
 👉 **[Télécharger via l'onglet Releases](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)** *(ou sur [grouperigaudtech.fr](https://www.grouperigaudtech.fr/telechargement.html))*.
 *SHA-256 (`installer_triple_s.exe` — v2.3.0) :* `1015CD8FA17C177B5A6E2C667396FEA4D558D4C88C6D2254DB2EA8D1FAB594B8`
+*SHA-256 (`TripleS-Browser-v2.3.0-linux-x64`) :* `223c06e21ae6f3af08d9f5295cd7ff3f4e12bf8da8cd3310f25aae1cc842a3da`
 
 *Note Linux (Ubuntu / Wayland) :*
 ```bash
@@ -221,6 +222,7 @@ Download the verifiable binaries (Windows 64-bit installer `installer_triple_s.e
 👉 **[Download from Releases](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)** *(or via [grouperigaudtech.fr](https://www.grouperigaudtech.fr/telechargement.html))*.
 
 *SHA-256 (`installer_triple_s.exe` — v2.3.0):* `1015CD8FA17C177B5A6E2C667396FEA4D558D4C88C6D2254DB2EA8D1FAB594B8`
+*SHA-256 (`TripleS-Browser-v2.3.0-linux-x64`) :* `223c06e21ae6f3af08d9f5295cd7ff3f4e12bf8da8cd3310f25aae1cc842a3da`
 
 *Linux Note (Ubuntu / Wayland):*
 
