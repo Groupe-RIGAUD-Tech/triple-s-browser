@@ -7,10 +7,12 @@ The modern web has drifted away from its original purpose: sharing information s
 
 ---
 
-## Current Status (v2.2.0 — Public Release)
+## Current Status (v2.3.0 — Public Release)
 Triple S is an operational, cross-platform B2B browser and protocol for **Windows (64-bit)** and **Linux (x64)**.
 
 **What works today:**
+- Turnkey B2B server node (`noeud_sss.py`, TCP port 1965) with `public` and `prive` (closed cryptographic whitelist) modes, bilingual FR/EN UI, hot CLI access control (`--lister`, `--autoriser`, `--revoquer`, `--reactiver`), and static Crisis Cell / PCA portal template.
+- Strict multi-tab network isolation, Zero-JS domain availability checker (`sss://annuaire.sss`), reserved domain pages, and a visual breakdown of the **10,055-byte** end-to-end cryptographic proof stack in the Client Portal.
 - PyQt6-based browser engine blocking JavaScript, plugins, and cookies on `sss://` domains.
 - Native post-quantum passwordless authentication (`sss-auth://`) using hybrid **Ed25519 + ML-DSA-65 (NIST FIPS 204)** dual signatures, **TOTP 2FA with offline QR code enrollment (`segno`)**, and one-time anti-replay nonces.
 - Local encrypted vault (`.identite_sss.vault`, **Argon2id + AES-256-GCM**, 12-char min. passphrase) with per-domain key derivation and automatic RAM locking after every action.
@@ -63,12 +65,18 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - [x] **Canonicalized Envelopes (RFC 8785 JCS) & Key Epochs:** Enforced strict JSON Canonicalization (JCS), explicit domain separation, algorithm identifiers (`alg`), and `key_epoch` metadata in `registre_v2.json.sig` to enable safe key rotation and prevent downgrade attacks.
 - [x] **Signed Client Site Manifests (`sss_pack.py` & `sss-manifest.json`):** Standalone CLI tool allowing businesses to sign their static `dist/` folders with ML-DSA-65 (30-day validity), paired with bit-exact SHA-256 verification in the browser before rendering.
 
-### 🚧 v2.3.0 — Secure Updater, Turnkey B2B Kit & Packaging (Next Release)
+### ✅ v2.3.0 — Turnkey B2B Node, Crisis Portal & Sovereign Directory (Shipped)
+- [x] **Turnkey B2B Node (`noeud_sss.py`):** Native TCP port-1965 server supporting `public` and `prive` (closed cryptographic whitelist) modes, bilingual FR/EN UI, and hot CLI access management (`--lister`, `--autoriser`, `--revoquer`, `--reactiver`).
+- [x] **Client Static Signing Kit (`Kit_Client_TripleS_v2.3`):** Ready-to-deploy package combining `sss_pack.py`, canonical envelopes (`sss_envelope.py`), a static Crisis Cell / PCA HTML template, and a bilingual deployment guide.
+- [x] **Multi-Tab Network Isolation:** Strict per-tab origin and TCP target isolation for concurrent `.sss` sessions.
+- [x] **Sovereign Directory Search & Chain of Trust UX:** Built-in Zero-JS domain availability checker (`sss://annuaire.sss`), reserved domain status pages, and visual breakdown of the 10,055-byte end-to-end cryptographic proof stack.
+
+### 🚧 v2.4.0 — Secure Updater, Anti-AI Shield & Native Packaging (Next Release)
 - [ ] **In-App Verified Updater:** One-click update download from the version alert dialog with automatic local SHA-256 integrity verification.
-- [ ] **Turnkey B2B Kit (`noeud_sss` & HTML-to-SSS Converter):** Reference port-1965 server kit (VPS-ready) and a one-command script to strip JS/trackers from existing HTML pages for instant `.sss` testing.
-- [ ] **2FA UX & Wayland Polish:** Highlighted 2FA input field in the consent dialog and smoother native Wayland fallback on Linux.
-- [ ] **Native Packaging:** `.AppImage` / `.deb` packages for Linux and EV code-signing for Windows.
 - [ ] **Anti-AI Agent Shield (Signed Requests):** Optional strict mode on `noeud_sss` (port 1965) requiring per-request hybrid signatures (unlocked once per session) to block autonomous scrapers, paired with mandatory 2FA human approval for any state-changing B2B action.
+- [ ] **HTML-to-SSS Converter & Flexible Manifest Validity:** One-command script to strip JS/trackers from existing HTML pages, plus a configurable `--jours` option (default 90 days) in `sss_pack.py`.
+- [ ] **2FA UX & Wayland Polish:** Highlighted 2FA input field in the consent dialog and smoother native Wayland fallback on Linux.
+- [ ] **Native Packaging:** `.AppImage` / `.deb` packages for Linux and optional EV code-signing for Windows.
 
 ### 🛡️ v3.0.0 — Post-Quantum Transport, Hardware & Witnessed Registry
 - [ ] **Post-Quantum Transport Layer (Anti-HNDL):** Integrate **ML-KEM-768** key encapsulation directly into the `sss://` transport layer (port 1965) to protect recorded traffic against *Harvest Now, Decrypt Later* attacks, with zero RSA dependency.
