@@ -13,3 +13,6 @@ __pycache__/
 .idea/
 .mypy_cache/
 .DS_Store
+autorises.json
+fiche.json
+site_grt/
