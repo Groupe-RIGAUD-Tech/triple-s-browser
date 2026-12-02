@@ -1,6 +1,6 @@
 # 🛡️ Triple S Browser (`sss://`) — Sovereign Static Web & Post-Quantum Identity
 
-[![Version](https://img.shields.io/badge/Version-2.3.0-D4AF37?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
+[![Version](https://img.shields.io/badge/Version-2.4.0-D4AF37?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20(64--bit)-202124?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
 [![Security](https://img.shields.io/badge/Security-Zero--JS%20%7C%20Ed25519%20%2B%20ML--DSA--65-D4AF37?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/License-Source--Available-1e293b?style=for-the-badge)](LICENSE)
@@ -16,15 +16,16 @@
 
 Contrairement aux navigateurs classiques qui exécutent des milliers de lignes de code dynamique à chaque visite, Triple S applique une règle architecturale stricte : **zéro JavaScript, zéro plugin, zéro cookie et zéro exécutable sur les domaines `sss://`**.
 
-### Nouveautés & Caractéristiques Clés (V2.3.0)
+### Nouveautés & Caractéristiques Clés (V2.4.0)
+- **Bouclier Anti-Agents IA (`Challenge 61` & `--anti-ia`) :** Filtrage natif sur la couche TCP bloquant les robots et agents IA non authentifiés avant toute livraison HTML, par signature hybride **Ed25519 + ML-DSA-65**, nonce unique (32 octets) et session *Zero-Cookie*.
 - **Nœud B2B Clé en Main (`noeud_sss.py`) :** Serveur TCP natif port 1965 avec modes `public` et `prive` (liste blanche cryptographique fermée), interface bilingue FR/EN et révocation/autorisation à chaud en CLI (`--lister`, `--autoriser`, `--revoquer`, `--reactiver`).
 - **Isolation Multi-Onglets, Annuaire & Chaîne de Confiance :** Isolation réseau stricte par onglet, moteur de recherche de disponibilité `.sss` Zéro-JS (`sss://annuaire.sss`) et détail visuel des **10 055 octets** de preuves cryptographiques dans l'`Espace Client`.
 - **Enveloppes Signées RFC 8785 & Manifestes Clients (`sss_pack.py`) :** Canonicalisation stricte **RFC 8785 (JCS)** avec protection anti-rétrogradation (`key_epoch`), signature post-quantique des sites clients (`sss-manifest.json`) et vérification **SHA-256** au bit près avant affichage.
 - **Authentification Post-Quantique Native (`sss-auth://`) :** Connexion sans mot de passe par double signature cryptographique **Ed25519 + ML-DSA-65 (standard NIST FIPS 204)**, **2FA TOTP avec enrôlement par QR Code hors-ligne (`segno`)** et nonce anti-rejeu.
 - **Registre Souverain Signé (`registre_v2.json.sig`) :** Vérification cryptographique **ML-DSA-65** du registre officiel `.sss` pour empêcher toute altération, avec résolution par identifiant légal (SIRET, TVA UE, UID, D-U-N-S) et annuaire statique `sss://annuaire.sss`.
 - **Coffre Chiffré Local (`.identite_sss.vault`) :** Clé maître 256 bits et coordonnées chiffrées localement (**Argon2id + AES-256-GCM**), dérivation de clés unique par domaine et verrouillage automatique en RAM après chaque action.
-- **4 Parcours B2B Souverains (Espace Client Démo) :** Inscription cryptographique, Connexion double facteur avec consentement granulaire, Contact entreprise zéro-spam et Validation d'achat signée (simulation `0.00 EUR`).
-- **Transparence & Intégrité :** Installeur Windows dédié (Inno Setup), binaire Linux x64, empreintes **SHA-256** et **SBOM CycloneDX** publiés à chaque version.
+- **5 Parcours B2B Souverains (Espace Client Démo) :** Inscription cryptographique, Connexion double facteur avec consentement granulaire, Contact entreprise zéro-spam, Validation d'achat signée (simulation `0.00 EUR`) et Test en direct du Bouclier Anti-Agents IA (Étape 5).
+- **Transparence & Intégrité :** Installeur Windows dédié (Inno Setup), archive Linux x64, empreintes **SHA-256**, **SBOM CycloneDX** et inventaire cryptographique **CBOM (`cbom.json`)** publiés à chaque version.
 - **Architecture *Zero-Knowledge* :** Zéro base de données centrale. Aucune clé privée ni donnée personnelle n'est collectée par l'éditeur.
 
 ### Architecture Cryptographique, Spécifications & Modèle de Menaces
@@ -74,6 +75,7 @@ Les signatures reposent sur la canonicalisation stricte **RFC 8785 (JCS)** avec 
 | Registre signé ML-DSA-65 + SBOM CycloneDX + SHA-256 | **Implémenté (v2.1)** |
 | Enveloppe RFC 8785, `key_epoch` anti-downgrade & outil client `sss_pack.py` | **Implémenté (v2.2)** |
 | Nœud B2B `noeud_sss.py` (liste blanche + CLI), isolation multi-onglets & recherche annuaire Zéro-JS | **Implémenté (v2.3)** |
+| Bouclier Anti-Agents IA (`Challenge 61`, option `--anti-ia`) & inventaire cryptographique CBOM | **Implémenté (v2.4)** |
 | Transport natif hybride ML-KEM-768, clé matérielle FIDO2 PQC & ancrage décentralisé | **Prévu (v3.0)** |
 
 #### 6. Modèle de menaces, limites connues & audit
@@ -88,22 +90,26 @@ v2.1 : Registre signé ML-DSA-65, QR Code 2FA hors-ligne, installeur Windows dé
 
 v2.2 : Enveloppes RFC 8785, protection anti-downgrade (key_epoch), outil client sss_pack.py et vérification d'intégrité sss-manifest.json.
 
-v2.3 (Actuelle) : Nœud B2B `noeud_sss.py` (mode privé liste blanche & gestion CLI), isolation multi-onglets, recherche de disponibilité Zéro-JS et détail de la chaîne de confiance (10 055 octets).
+v2.3 : Nœud B2B `noeud_sss.py` (mode privé liste blanche & gestion CLI), isolation multi-onglets, recherche de disponibilité Zéro-JS et détail de la chaîne de confiance (10 055 octets).
 
-v2.4 : Bouclier Anti-Agent IA (requêtes signées), mise à jour intégrée avec vérification SHA-256 locale et packaging natif Linux (`.AppImage` / `.deb`).
+v2.4 (Actuelle) : Bouclier Anti-Agents IA (Challenge 61 TCP + option `--anti-ia`), inventaire cryptographique CBOM (`cbom.json`), installeur Windows avec icône officielle et archive Linux x64.
+
+v2.5 : Durée de session définie par l'administrateur, mise à jour intégrée avec vérification SHA-256 locale et packaging natif Linux (`.AppImage` / `.deb`).
 
 v3.0 : Transport natif hybride ML-KEM-768, clé matérielle USB FIDO2/CTAP2 post-quantique, réplication décentralisée de nœuds statiques et ancrage cryptographique du registre .sss.
 
 ### Téléchargement & Installation
-Téléchargez les binaires vérifiés (installeur Windows 64-bit `installer_triple_s.exe` et binaire Linux x64 `TripleS-Browser-v2.3.0-linux-x64`, avec empreintes SHA-256 et SBOM) :  
+Téléchargez les binaires vérifiés (installeur Windows 64-bit `installer_triple_s.exe` et archive Linux x64 `TripleS-Browser-v2.4.0-linux-x64.tar.gz`, avec empreintes SHA-256 et CBOM/SBOM) :  
 👉 **[Télécharger via l'onglet Releases](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)** *(ou sur [grouperigaudtech.fr](https://www.grouperigaudtech.fr/telechargement.html))*.
-*SHA-256 (`installer_triple_s.exe` — v2.3.0) :* `1015CD8FA17C177B5A6E2C667396FEA4D558D4C88C6D2254DB2EA8D1FAB594B8`
-*SHA-256 (`TripleS-Browser-v2.3.0-linux-x64`) :* `223c06e21ae6f3af08d9f5295cd7ff3f4e12bf8da8cd3310f25aae1cc842a3da`
+
+*SHA-256 (`installer_triple_s.exe` — v2.4.0) :* `9E4A72C7AFAA5B493F065B80C6DA624111253A8DE99CA4A4971136B34C940CD2`  
+*SHA-256 (`TripleS-Browser-v2.4.0-linux-x64.tar.gz`) :* `fd7fb440cf294215a6d5ec1c6da71bf04488830242deb292f4a6867acc5f64ec`
 
 *Note Linux (Ubuntu / Wayland) :*
 ```bash
-chmod +x TripleS-Browser-v2.3.0-linux-x64
-QT_QPA_PLATFORM=xcb ./TripleS-Browser-v2.3.0-linux-x64
+tar -xzvf TripleS-Browser-v2.4.0-linux-x64.tar.gz
+cd TripleS-Browser
+QT_QPA_PLATFORM=xcb ./TripleS-Browser
 
 ```
 
@@ -127,7 +133,9 @@ Ce projet est distribué sous licence **Source-Available** (voir le fichier [`LI
 
 Unlike conventional browsers that execute complex dynamic code on every page load, Triple S enforces a strict architectural rule: **zero JavaScript, zero plugins, zero cookies, and zero executables on `sss://` domains**.
 
-### Core Features (V2.3.0)
+### Core Features (V2.4.0)
+
+- **Anti-AI Agent Shield (`Challenge 61` & `--anti-ia`):** Native TCP-layer filtering blocking unauthenticated bots and AI agents before HTML delivery, enforced by hybrid **Ed25519 + ML-DSA-65** signatures, single-use 32-byte nonces, and zero-cookie sessions.
 
 - **Turnkey B2B Node (`noeud_sss.py`):** Native TCP port 1965 server supporting `public` and `prive` (closed cryptographic whitelist) modes, bilingual FR/EN UI, and hot CLI access control (`--lister`, `--autoriser`, `--revoquer`, `--reactiver`).
 - **Multi-Tab Isolation, Directory Search & Chain of Trust UX:** Strict per-tab network isolation, built-in Zero-JS `.sss` availability checker (`sss://annuaire.sss`), and visual breakdown of the **10,055-byte** end-to-end cryptographic proof stack in `Client Portal`.
@@ -139,9 +147,9 @@ Unlike conventional browsers that execute complex dynamic code on every page loa
 
 - **Local Encrypted Vault (.identite_sss.vault):** 256-bit master key and user profile encrypted locally (Argon2id + AES-256-GCM), per-domain key derivation, and automatic RAM locking after every action.
 
-- **4 Sovereign B2B Workflows (Client Portal Demo):** Cryptographic registration, 2FA login with granular consent, zero-spam company contact, and signed purchase validation (0.00 EUR simulation).
+- **5 Sovereign B2B Workflows (Client Portal Demo):** Cryptographic registration, 2FA login with granular consent, zero-spam company contact, signed purchase validation (0.00 EUR simulation), and live Anti-AI Agent Shield test (Step 5).
 
-- **Supply-Chain Transparency:** Dedicated Windows 64-bit Installer (Inno Setup), Linux x64 binary, SHA-256 checksums, and a CycloneDX SBOM published with every release.
+- **Supply-Chain Transparency:** Dedicated Windows 64-bit Installer (Inno Setup), Linux x64 archive, SHA-256 checksums, CycloneDX SBOM, and Cryptographic Bill of Materials (**CBOM `cbom.json`**) published with every release.
 
 - **Zero-Knowledge Architecture:** Zero central database. Groupe RIGAUD Tech never collects or stores private keys or personal data.
 
@@ -164,13 +172,13 @@ ML-KEM-768 (NIST FIPS 203): post-quantum key exchange planned for native TCP por
 ```text
 [Triple S Browser]
    │
-   ├── 1. Fetches registre.json + registre.json.sig
+   ├── 1. Fetches registre.json + registre_v2.json.sig
    │      └── Verifies signed envelope (RFC 8785 + ML-DSA-65 + anti-downgrade key_epoch)
    │
    ├── 2. Resolves .sss domain (Legal ID + https_statique or noeud_sss:1965 mode)
    │
    ├── 3. Loads static page (Zero-JS / Zero-Cookie)
-   │      └── (v2.3) Verifies sss-manifest.json.sig + file SHA-256
+   │      └── Verifies sss-manifest.json.sig + file SHA-256
    │
    └── 4. On sss-auth:// link → Unlocks local vault → Signs (Ed25519 + ML-DSA-65) + TOTP 2FA
 ```
@@ -195,6 +203,7 @@ Signatures use strict RFC 8785 (JCS) canonicalization with domain separation and
 | ML-DSA-65 signed registry + CycloneDX SBOM + SHA-256 checksums | **Implemented (v2.1)** |
 | RFC 8785 envelope, anti-downgrade `key_epoch` & client `sss_pack.py` tool | **Implemented (v2.2)** |
 | Turnkey B2B node (`noeud_sss.py`), multi-tab isolation & Zero-JS directory search | **Implemented (v2.3)** |
+| Anti-AI Agent Shield (`Challenge 61`, `--anti-ia` flag) & CBOM inventory | **Implemented (v2.4)** |
 | Native hybrid ML-KEM-768 transport, PQC FIDO2 USB key & decentralized anchoring | **Planned (v3.0)** |
   
 #### 6. Threat Model, Known Limitations & Audit Status
@@ -209,26 +218,29 @@ v2.1: ML-DSA-65 signed registry, offline 2FA QR code enrollment, dedicated Windo
 
 v2.2 : RFC 8785 signed envelopes, anti-downgrade key_epoch checks, standalone sss_pack.py CLI tool, and sss-manifest.json integrity verification.
 
-v2.3 (Current): Turnkey B2B node (`noeud_sss.py` private whitelist & hot CLI), multi-tab isolation, Zero-JS directory availability search, and 10,055-byte Chain of Trust UX.
+v2.3: Turnkey B2B node (`noeud_sss.py` private whitelist & hot CLI), multi-tab isolation, Zero-JS directory availability search, and 10,055-byte Chain of Trust UX.
 
-v2.4: Anti-AI Agent Shield (signed requests), in-app verified updater with local SHA-256 check, and native Linux packaging (`.AppImage` / `.deb`).
+v2.4 (Current): Anti-AI Agent Shield (TCP Challenge 61 + `--anti-ia` flag), Cryptographic Bill of Materials (`cbom.json`), Windows installer with official icon, and Linux x64 archive.
+
+v2.5: Admin-defined session duration, in-app verified updater with local SHA-256 check, and native Linux packaging (`.AppImage` / `.deb`).
 
 v3.0: Native hybrid ML-KEM-768 transport, post-quantum FIDO2/CTAP2 hardware USB key integration, decentralized static node replication, and cryptographic registry anchoring.
 
 ### Download & Installation
 
-Download the verifiable binaries (Windows 64-bit installer `installer_triple_s.exe` & Linux x64 binary `TripleS-Browser-v2.3.0-linux-x64`, with SHA-256 checksums and SBOM):
+Download the verifiable binaries (Windows 64-bit installer `installer_triple_s.exe` & Linux x64 archive `TripleS-Browser-v2.4.0-linux-x64.tar.gz`, with SHA-256 checksums and CBOM/SBOM):
 
 👉 **[Download from Releases](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)** *(or via [grouperigaudtech.fr](https://www.grouperigaudtech.fr/telechargement.html))*.
 
-*SHA-256 (`installer_triple_s.exe` — v2.3.0):* `1015CD8FA17C177B5A6E2C667396FEA4D558D4C88C6D2254DB2EA8D1FAB594B8`
-*SHA-256 (`TripleS-Browser-v2.3.0-linux-x64`) :* `223c06e21ae6f3af08d9f5295cd7ff3f4e12bf8da8cd3310f25aae1cc842a3da`
+*SHA-256 (`installer_triple_s.exe` — v2.4.0):* `9E4A72C7AFAA5B493F065B80C6DA624111253A8DE99CA4A4971136B34C940CD2`  
+*SHA-256 (`TripleS-Browser-v2.4.0-linux-x64.tar.gz`):* `fd7fb440cf294215a6d5ec1c6da71bf04488830242deb292f4a6867acc5f64ec`
 
 *Linux Note (Ubuntu / Wayland):*
 
 ```bash
-chmod +x TripleS-Browser-v2.3.0-linux-x64
-QT_QPA_PLATFORM=xcb ./TripleS-Browser-v2.3.0-linux-x64
+tar -xzvf TripleS-Browser-v2.4.0-linux-x64.tar.gz
+cd TripleS-Browser
+QT_QPA_PLATFORM=xcb ./TripleS-Browser
 
 ```
 
