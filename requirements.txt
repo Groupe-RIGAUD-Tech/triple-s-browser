@@ -10,5 +10,5 @@ PyQt6-Qt6==6.12.1
 PyQt6-WebEngine==6.140.1
 PyQt6-WebEngine-Qt6==6.140.0
 PyQt6_sip==13.13.1
-segno==<version>1.6.6
-jcs==<version>0.3.0
+segno==1.6.6
+jcs==0.3.0
