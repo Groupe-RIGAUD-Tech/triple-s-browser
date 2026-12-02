@@ -77,7 +77,7 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - [ ] **HTML-to-SSS Converter & Flexible Manifest Validity:** One-command script to strip JS/trackers from existing HTML pages, plus a configurable `--jours` option (default 90 days) in `sss_pack.py`.
 - [ ] **2FA UX & Wayland Polish:** Highlighted 2FA input field in the consent dialog and smoother native Wayland fallback on Linux.
 - [ ] **Native Packaging:** `.AppImage` / `.deb` packages for Linux and optional EV code-signing for Windows.
-- [ ] **Cryptographic Inventory (CBOM):** Publish a machine-readable Cryptography Bill of Materials alongside the SBOM to support NIS 2 / ANSSI / BSI cryptographic inventory requirements.
+- [x] **Cryptographic Inventory (CBOM):** Publish a machine-readable Cryptography Bill of Materials alongside the SBOM to support NIS 2 / ANSSI / BSI cryptographic inventory requirements.
 
 ### 🛡️ v3.0.0 — Post-Quantum Transport, Hardware & Witnessed Registry
 - [ ] **Post-Quantum Transport Layer (Anti-HNDL):** Integrate **ML-KEM-768** key encapsulation directly into the `sss://` transport layer (port 1965) to protect recorded traffic against *Harvest Now, Decrypt Later* attacks, with zero RSA dependency.
