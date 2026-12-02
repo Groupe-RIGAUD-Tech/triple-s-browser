@@ -7,21 +7,22 @@ The modern web has drifted away from its original purpose: sharing information s
 
 ---
 
-## Current Status (v2.3.0 — Public Release)
+## Current Status (v2.4.0 — Public Release)
 Triple S is an operational, cross-platform B2B browser and protocol for **Windows (64-bit)** and **Linux (x64)**.
 
 **What works today:**
+- **Anti-AI Agent Shield (`Challenge 61` & `--anti-ia`):** Native TCP-layer filtering blocking unauthenticated bots and AI agents before HTML delivery, enforced by hybrid **Ed25519 + ML-DSA-65** per-request signatures, single-use 32-byte nonces, and zero-cookie sessions.
 - Turnkey B2B server node (`noeud_sss.py`, TCP port 1965) with `public` and `prive` (closed cryptographic whitelist) modes, bilingual FR/EN UI, hot CLI access control (`--lister`, `--autoriser`, `--revoquer`, `--reactiver`), and static Crisis Cell / PCA portal template.
 - Strict multi-tab network isolation, Zero-JS domain availability checker (`sss://annuaire.sss`), reserved domain pages, and a visual breakdown of the **10,055-byte** end-to-end cryptographic proof stack in the Client Portal.
 - PyQt6-based browser engine blocking JavaScript, plugins, and cookies on `sss://` domains.
 - Native post-quantum passwordless authentication (`sss-auth://`) using hybrid **Ed25519 + ML-DSA-65 (NIST FIPS 204)** dual signatures, **TOTP 2FA with offline QR code enrollment (`segno`)**, and one-time anti-replay nonces.
 - Local encrypted vault (`.identite_sss.vault`, **Argon2id + AES-256-GCM**, 12-char min. passphrase) with per-domain key derivation and automatic RAM locking after every action.
-- 4 sovereign B2B workflows in the built-in Client Portal Demo: Cryptographic Registration, 2FA Login with granular consent, Zero-Spam Company Contact, and Signed Purchase Validation (`0.00 EUR` simulation).
+- 5 sovereign B2B workflows in the built-in Client Portal Demo: Cryptographic Registration, 2FA Login with granular consent, Zero-Spam Company Contact, Signed Purchase Validation (`0.00 EUR` simulation), and live Anti-AI Agent Shield test (Step 5).
 - Sovereign remote registry (`registre.json` + **RFC 8785 / ML-DSA-65 signed envelope `registre_v2.json.sig`** with anti-downgrade `key_epoch`) mapping `.sss` domains to verified corporate legal IDs (SIRET, EU VAT, Swiss UID, D-U-N-S) with permanent B2B Trust Banner and Zero-JS Directory (`sss://annuaire.sss`).
 - Client-side post-quantum site integrity via standalone **`sss_pack.py`** CLI tool (`sss-manifest.json` + ML-DSA-65 signature) and bit-exact **SHA-256** verification in the browser before rendering.
 - Hybrid `https_statique` hosting mode with automatic `<base href>` injection and built-in Zero-JS `.sss` domain reservation template.
 - Unified bilingual UI (**FR / EN**) with OS locale detection and single-button toolbar switcher (`🌐 FR / EN`).
-- Verifiable pre-built **Windows 64-bit Installer (Inno Setup)** and **Linux x64 binary**, published with **SHA-256 checksums** and a **CycloneDX SBOM**.
+- Verifiable pre-built **Windows 64-bit Installer (Inno Setup)** and **Linux x64 archive (`TripleS-Browser-v2.4.0-linux-x64.tar.gz`)**, published with **SHA-256 checksums**, **CycloneDX SBOM**, and a machine-readable **CBOM (`cbom.json`)**.
 
 **Known limitations (honest list):**
 - Windows installer is not yet EV code-signed (triggers Windows SmartScreen).
@@ -71,13 +72,16 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - [x] **Multi-Tab Network Isolation:** Strict per-tab origin and TCP target isolation for concurrent `.sss` sessions.
 - [x] **Sovereign Directory Search & Chain of Trust UX:** Built-in Zero-JS domain availability checker (`sss://annuaire.sss`), reserved domain status pages, and visual breakdown of the 10,055-byte end-to-end cryptographic proof stack.
 
-### 🚧 v2.4.0 — Secure Updater, Anti-AI Shield & Native Packaging (Next Release)
+### ✅ v2.4.0 — Anti-AI Agent Shield, CBOM & Verified Updater (Shipped)
+- [x] **Anti-AI Agent Shield (`Challenge 61` & `--anti-ia`):** Native TCP-layer strict mode on `noeud_sss` (port 1965) requiring per-request hybrid **Ed25519 + ML-DSA-65** signatures (unlocked once per session) to block autonomous scrapers before HTML delivery, paired with mandatory 2FA human approval for state-changing B2B actions and live Step 5 demo in the Client Portal.
+- [x] **Cryptographic Inventory (CBOM):** Published a machine-readable Cryptography Bill of Materials (`cbom.json` via `generer_cbom.py`) alongside the SBOM to support NIS 2 / ANSSI / BSI cryptographic inventory requirements.
 - [x] **In-App Verified Updater:** One-click update download from the version alert dialog with automatic local SHA-256 integrity verification.
-- [x] **Anti-AI Agent Shield (Signed Requests):** Optional strict mode on `noeud_sss` (port 1965) requiring per-request hybrid signatures (unlocked once per session) to block autonomous scrapers, paired with mandatory 2FA human approval for any state-changing B2B action.
 - [x] **Flexible Manifest Validity:** Selectable 30 / 60 / 90-day manifest validity via `--jours` (or interactive prompt, default 90 days) in `sss_pack.py`.
-- [x] **2FA UX & Wayland Polish:** Highlighted 2FA input field in the consent dialog and smoother native Wayland fallback on Linux.
+- [x] **2FA UX, Branding & Wayland Polish:** Highlighted 2FA input field in the consent dialog, official branded icon in the Windows installer, Linux x64 `.tar.gz` distribution, and smoother Wayland fallback on Linux.
+
+### 🚧 v2.5.0 — Native Packaging & Admin Session Controls (Next Release)
 - [ ] **Native Packaging:** `.AppImage` / `.deb` packages for Linux and optional EV code-signing for Windows.
-- [x] **Cryptographic Inventory (CBOM):** Publish a machine-readable Cryptography Bill of Materials alongside the SBOM to support NIS 2 / ANSSI / BSI cryptographic inventory requirements.
+- [ ] **Optional Admin-Defined Session Duration:** Cookie-less cryptographic session window (e.g. 15 min) configurable by node administrators in private mode to avoid repeated 2FA prompts across tabs while preserving per-request `Ed25519 + ML-DSA-65` signatures.
 
 ### 🛡️ v3.0.0 — Post-Quantum Transport, Hardware & Witnessed Registry
 - [ ] **Post-Quantum Transport Layer (Anti-HNDL):** Integrate **ML-KEM-768** key encapsulation directly into the `sss://` transport layer (port 1965) to protect recorded traffic against *Harvest Now, Decrypt Later* attacks, with zero RSA dependency.
@@ -85,7 +89,6 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - [ ] **Witnessed Append-Only Registry & Merkle Batching:** Replace monolithic anchoring with an append-only witnessed log (independent checkpoint observers) and Merkle-tree batching to optimize **ML-DSA-65** (3,309-byte) signature storage across replicated nodes.
 - [ ] **Real-World Hardware Benchmarking:** Publish reproducible signing/encapsulation CPU cycle and latency benchmarks for `noeud_sss` servers and USB microcontrollers.
 - [ ] **Multi-Family Crypto-Agility:** Leverage existing `alg` and `key_epoch` envelope fields to support a non-lattice fallback signature scheme (e.g. hash-based SLH-DSA / NIST FIPS 205) alongside ML-DSA-65.
-- [ ] **Optional Admin-Defined Session Duration:** Cookie-less cryptographic session window (e.g. 15 min) configurable by node administrators in private mode to avoid repeated 2FA prompts across tabs while preserving per-request `Ed25519 + ML-DSA-65` signatures.
 
 ### 🛡️ v4.0.0 
 - [ ] **High-Security / CNSA 2.0 Profile:** Optional support for SHA-384, ML-DSA-87, and ML-KEM-1024 via crypto-agility for Defense and Critical Infrastructure (OIV) deployments.
