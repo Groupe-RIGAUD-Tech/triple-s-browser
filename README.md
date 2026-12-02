@@ -92,9 +92,9 @@ v2.2 : Enveloppes RFC 8785, protection anti-downgrade (key_epoch), outil client 
 
 v2.3 : Nœud B2B `noeud_sss.py` (mode privé liste blanche & gestion CLI), isolation multi-onglets, recherche de disponibilité Zéro-JS et détail de la chaîne de confiance (10 055 octets).
 
-v2.4 (Actuelle) : Bouclier Anti-Agents IA (Challenge 61 TCP + option `--anti-ia`), inventaire cryptographique CBOM (`cbom.json`), installeur Windows avec icône officielle et archive Linux x64.
+v2.4 (Actuelle) : Bouclier Anti-Agents IA (Challenge 61 TCP + option `--anti-ia`), mise à jour intégrée avec vérification SHA-256 locale, inventaire cryptographique CBOM (`cbom.json`), installeur Windows avec icône officielle et archive Linux x64.
 
-v2.5 : Durée de session définie par l'administrateur, mise à jour intégrée avec vérification SHA-256 locale et packaging natif Linux (`.AppImage` / `.deb`).
+v2.5 : Durée de session définie par l'administrateur et packaging natif Linux (`.AppImage` / `.deb`).
 
 v3.0 : Transport natif hybride ML-KEM-768, clé matérielle USB FIDO2/CTAP2 post-quantique, réplication décentralisée de nœuds statiques et ancrage cryptographique du registre .sss.
 
@@ -220,9 +220,9 @@ v2.2 : RFC 8785 signed envelopes, anti-downgrade key_epoch checks, standalone ss
 
 v2.3: Turnkey B2B node (`noeud_sss.py` private whitelist & hot CLI), multi-tab isolation, Zero-JS directory availability search, and 10,055-byte Chain of Trust UX.
 
-v2.4 (Current): Anti-AI Agent Shield (TCP Challenge 61 + `--anti-ia` flag), Cryptographic Bill of Materials (`cbom.json`), Windows installer with official icon, and Linux x64 archive.
+v2.4 (Current): Anti-AI Agent Shield (TCP Challenge 61 + `--anti-ia` flag), in-app verified updater with local SHA-256 check, Cryptographic Bill of Materials (`cbom.json`), Windows installer with official icon, and Linux x64 archive.
 
-v2.5: Admin-defined session duration, in-app verified updater with local SHA-256 check, and native Linux packaging (`.AppImage` / `.deb`).
+v2.5: Admin-defined session duration and native Linux packaging (`.AppImage` / `.deb`).
 
 v3.0: Native hybrid ML-KEM-768 transport, post-quantum FIDO2/CTAP2 hardware USB key integration, decentralized static node replication, and cryptographic registry anchoring.
 
