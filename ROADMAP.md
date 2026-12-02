@@ -74,7 +74,7 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 ### 🚧 v2.4.0 — Secure Updater, Anti-AI Shield & Native Packaging (Next Release)
 - [ ] **In-App Verified Updater:** One-click update download from the version alert dialog with automatic local SHA-256 integrity verification.
 - [ ] **Anti-AI Agent Shield (Signed Requests):** Optional strict mode on `noeud_sss` (port 1965) requiring per-request hybrid signatures (unlocked once per session) to block autonomous scrapers, paired with mandatory 2FA human approval for any state-changing B2B action.
-- [ ] **HTML-to-SSS Converter & Flexible Manifest Validity:** One-command script to strip JS/trackers from existing HTML pages, plus a configurable `--jours` option (default 90 days) in `sss_pack.py`.
+- [x] **Flexible Manifest Validity:** Selectable 30 / 60 / 90-day manifest validity via `--jours` (or interactive prompt, default 90 days) in `sss_pack.py`.
 - [ ] **2FA UX & Wayland Polish:** Highlighted 2FA input field in the consent dialog and smoother native Wayland fallback on Linux.
 - [ ] **Native Packaging:** `.AppImage` / `.deb` packages for Linux and optional EV code-signing for Windows.
 - [x] **Cryptographic Inventory (CBOM):** Publish a machine-readable Cryptography Bill of Materials alongside the SBOM to support NIS 2 / ANSSI / BSI cryptographic inventory requirements.
