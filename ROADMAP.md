@@ -89,6 +89,7 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - [ ] **Witnessed Append-Only Registry & Merkle Batching:** Replace monolithic anchoring with an append-only witnessed log (independent checkpoint observers) and Merkle-tree batching to optimize **ML-DSA-65** (3,309-byte) signature storage across replicated nodes.
 - [ ] **Real-World Hardware Benchmarking:** Publish reproducible signing/encapsulation CPU cycle and latency benchmarks for `noeud_sss` servers and USB microcontrollers.
 - [ ] **Multi-Family Crypto-Agility:** Leverage existing `alg` and `key_epoch` envelope fields to support a non-lattice fallback signature scheme (e.g. hash-based SLH-DSA / NIST FIPS 205) alongside ML-DSA-65.
+- [ ] **Ephemeral Sovereign File Transfer (Burn-After-Read):** Encrypted peer-to-peer document exchange over `noeud_sss` (port 1965 + ML-KEM-768) with configurable TTL (e.g. 10 min), recipient public-key restriction, and automatic deletion after verified SHA-256 download.
 
 ### 🛡️ v4.0.0 
 - [ ] **High-Security / CNSA 2.0 Profile:** Optional support for SHA-384, ML-DSA-87, and ML-KEM-1024 via crypto-agility for Defense and Critical Infrastructure (OIV) deployments.
