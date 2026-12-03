@@ -12,7 +12,7 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 
 **What works today:**
 - **Anti-AI Agent Shield (`Challenge 61` & `--anti-ia`):** Native TCP-layer filtering blocking unauthenticated bots and AI agents before HTML delivery, enforced by hybrid **Ed25519 + ML-DSA-65** per-request signatures, single-use 32-byte nonces, and zero-cookie sessions.
-- **Turnkey Deployment Packs & Showcase (`sss://sss.sss`):** Headless ZIP kits (`TripleS-Pack1-Site-Statique.zip` & `TripleS-Pack2-Noeud-Prive.zip`) with Windows/Linux launch scripts and Zero-JS showcase pages (Triple S overview, Crisis Cell / PCA, and School/Exam portal).
+- **Turnkey Deployment Packs (CLI & Server):** Headless ZIP kits (`TripleS-Pack1-Site-Statique.zip` & `TripleS-Pack2-Noeud-Prive.zip`) with Windows/Linux launch scripts and deployment guides.
 - Turnkey B2B server node (`noeud_sss.py`, TCP port 1965) with `public` and `prive` (closed cryptographic whitelist) modes, bilingual FR/EN UI, hot CLI access control (`--lister`, `--autoriser`, `--revoquer`, `--reactiver`), and static Crisis Cell / PCA portal template.
 - Strict multi-tab network isolation, Zero-JS domain availability checker (`sss://annuaire.sss`), reserved domain pages, and a visual breakdown of the **10,055-byte** end-to-end cryptographic proof stack in the Client Portal.
 - PyQt6-based browser engine blocking JavaScript, plugins, and cookies on `sss://` domains.
@@ -75,13 +75,14 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 
 ### ✅ v2.4.0 — Anti-AI Agent Shield, CBOM & Verified Updater (Shipped)
 - [x] **Anti-AI Agent Shield (`Challenge 61` & `--anti-ia`):** Native TCP-layer strict mode on `noeud_sss` (port 1965) requiring per-request hybrid **Ed25519 + ML-DSA-65** signatures (unlocked once per session) to block autonomous scrapers before HTML delivery, paired with mandatory 2FA human approval for state-changing B2B actions and live Step 5 demo in the Client Portal.
-- [x] **Turnkey Deployment Packs & Showcase (`sss://sss.sss`):** Published headless ZIP kits (`TripleS-Pack1-Site-Statique.zip` and `TripleS-Pack2-Noeud-Prive.zip`) alongside Zero-JS showcase pages (Triple S overview, Crisis Cell / PCA, and School/Exam portal).
+- [x] **Turnkey Deployment Packs (CLI & Server):** Published headless ZIP kits (`TripleS-Pack1-Site-Statique.zip` and `TripleS-Pack2-Noeud-Prive.zip`) with Windows/Linux launch scripts and deployment guides.
 - [x] **Cryptographic Inventory (CBOM):** Published a machine-readable Cryptography Bill of Materials (`cbom.json` via `generer_cbom.py`) alongside the SBOM to support NIS 2 / ANSSI / BSI cryptographic inventory requirements.
 - [x] **In-App Verified Updater:** One-click update download from the version alert dialog with automatic local SHA-256 integrity verification.
 - [x] **Flexible Manifest Validity:** Selectable 30 / 60 / 90-day manifest validity via `--jours` (or interactive prompt, default 90 days) in `sss_pack.py`.
 - [x] **2FA UX, Branding & Wayland Polish:** Highlighted 2FA input field in the consent dialog, official branded icon in the Windows installer, Linux x64 `.tar.gz` distribution, and smoother Wayland fallback on Linux.
 
-### 🚧 v2.5.0 — Native Packaging & Admin Session Controls (Next Release)
+### 🚧 v2.5.0 — Native Packaging, Showcase & Admin Session Controls (Next Release)
+- [ ] **Built-in Showcase Portal (`sss://sss.sss`):** Bundled Zero-JS overview, Crisis Cell / PCA, and School/Exam demonstration pages inside the compiled binaries.
 - [ ] **Native Packaging:** `.AppImage` / `.deb` packages for Linux and optional EV code-signing for Windows.
 - [ ] **Optional Admin-Defined Session Duration:** Cookie-less cryptographic session window (e.g. 15 min) configurable by node administrators in private mode to avoid repeated 2FA prompts across tabs while preserving per-request `Ed25519 + ML-DSA-65` signatures.
 
