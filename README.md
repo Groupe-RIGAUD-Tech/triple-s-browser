@@ -1,6 +1,6 @@
 # 🛡️ Triple S Browser (`sss://`) — Sovereign Static Web & Post-Quantum Identity
 
-[![Version](https://img.shields.io/badge/Version-2.4.0-D4AF37?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
+[![Version](https://img.shields.io/badge/Version-2.5.0-D4AF37?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20(64--bit)-202124?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
 [![Security](https://img.shields.io/badge/Security-Zero--JS%20%7C%20Ed25519%20%2B%20ML--DSA--65-D4AF37?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/License-Source--Available-1e293b?style=for-the-badge)](LICENSE)
@@ -16,7 +16,8 @@
 
 Contrairement aux navigateurs classiques qui exécutent des milliers de lignes de code dynamique à chaque visite, Triple S applique une règle architecturale stricte : **zéro JavaScript, zéro plugin, zéro cookie et zéro exécutable sur les domaines `sss://`**.
 
-### Nouveautés & Caractéristiques Clés (V2.4.0)
+### Nouveautés & Caractéristiques Clés (V2.5.0)
+- **Téléchargement Burn-After-Read en RAM (TTL 10 min, vérification SHA-256, suppression après lecture), les portails vitrines Zéro-JS embarqués (sss://sss.sss), l'amorce du chiffrement de capsule post-quantique et la durée de session admin sans cookie.
 - **Bouclier Anti-Agents IA (`Challenge 61` & `--anti-ia`) :** Filtrage natif sur la couche TCP bloquant les robots et agents IA non authentifiés avant toute livraison HTML, par signature hybride **Ed25519 + ML-DSA-65**, nonce unique (32 octets) et session *Zero-Cookie*.
 - **Nœud B2B Clé en Main (`noeud_sss.py`) :** Serveur TCP natif port 1965 avec modes `public` et `prive` (liste blanche cryptographique fermée), interface bilingue FR/EN et révocation/autorisation à chaud en CLI (`--lister`, `--autoriser`, `--revoquer`, `--reactiver`).
 - **Isolation Multi-Onglets, Annuaire & Chaîne de Confiance :** Isolation réseau stricte par onglet, moteur de recherche de disponibilité `.sss` Zéro-JS (`sss://annuaire.sss`) et détail visuel des **10 055 octets** de preuves cryptographiques dans l'`Espace Client`.
@@ -76,6 +77,7 @@ Les signatures reposent sur la canonicalisation stricte **RFC 8785 (JCS)** avec 
 | Enveloppe RFC 8785, `key_epoch` anti-downgrade & outil client `sss_pack.py` | **Implémenté (v2.2)** |
 | Nœud B2B `noeud_sss.py` (liste blanche + CLI), isolation multi-onglets & recherche annuaire Zéro-JS | **Implémenté (v2.3)** |
 | Bouclier Anti-Agents IA (`Challenge 61`, option `--anti-ia`) & inventaire cryptographique CBOM | **Implémenté (v2.4)** |
+|Burn-After-Read en mémoire vive (gardé 10 minutes maximum, vérifié par empreinte SHA-256 et effacé aussitôt après lecture), le début du chiffrement de capsule post-quantique et la durée de session administrateur sans cookie | **Implémenté (v2.5)** |
 | Transport natif hybride ML-KEM-768, clé matérielle FIDO2 PQC & ancrage décentralisé | **Prévu (v3.0)** |
 
 #### 6. Modèle de menaces, limites connues & audit
@@ -99,11 +101,13 @@ v2.5 : Durée de session définie par l'administrateur et packaging natif Linux 
 v3.0 : Transport natif hybride ML-KEM-768, clé matérielle USB FIDO2/CTAP2 post-quantique, réplication décentralisée de nœuds statiques et ancrage cryptographique du registre .sss.
 
 ### Téléchargement & Installation
-Téléchargez les binaires vérifiés (installeur Windows 64-bit `installer_triple_s.exe` et archive Linux x64 `TripleS-Browser-v2.4.0-linux-x64.tar.gz`, avec empreintes SHA-256 et CBOM/SBOM) :  
+Téléchargez les binaires vérifiés (installeur Windows 64-bit `installer_triple_s.exe` et archive Linux x64 `TripleS-Browser-v2.5.0-linux-x64.tar.gz`, avec empreintes SHA-256 et CBOM/SBOM) :  
 👉 **[Télécharger via l'onglet Releases](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)** *(ou sur [grouperigaudtech.fr](https://www.grouperigaudtech.fr/telechargement.html))*.
 
-*SHA-256 (`installer_triple_s.exe` — v2.4.0) :* `9E4A72C7AFAA5B493F065B80C6DA624111253A8DE99CA4A4971136B34C940CD2`  
-*SHA-256 (`TripleS-Browser-v2.4.0-linux-x64.tar.gz`) :* `fd7fb440cf294215a6d5ec1c6da71bf04488830242deb292f4a6867acc5f64ec`
+### Empreintes SHA-256 des binaires
+- `installer_triple_s.exe` : `0375BE1CED27042A10836C7BD2901C777849A35CCC368ACEF2384A65895F55C5`
+- `TripleS-Browser-v2.5.0-linux-amd64.deb` : `0e7bd4a8755036fd20342ed1a17233a10c600d38f7a5c4797ff9f5703f8cb842`
+- `TripleS-Browser-v2.5.0-linux-x64.tar.gz` : `4c8c75f0e59d759fc0309fc26a5ae7b0d784654ee741a6b324049`
 
 *Note Linux (Ubuntu / Wayland) :*
 ```bash
@@ -204,6 +208,7 @@ Signatures use strict RFC 8785 (JCS) canonicalization with domain separation and
 | RFC 8785 envelope, anti-downgrade `key_epoch` & client `sss_pack.py` tool | **Implemented (v2.2)** |
 | Turnkey B2B node (`noeud_sss.py`), multi-tab isolation & Zero-JS directory search | **Implemented (v2.3)** |
 | Anti-AI Agent Shield (`Challenge 61`, `--anti-ia` flag) & CBOM inventory | **Implemented (v2.4)** |
+|In-memory Burn-After-Read (retained for a maximum of 10 minutes, verified via SHA-256 hash, and wiped immediately after reading), the start of post-quantum capsule encryption, and cookieless administrator session duration|**Implémenté (v2.5)** |
 | Native hybrid ML-KEM-768 transport, PQC FIDO2 USB key & decentralized anchoring | **Planned (v3.0)** |
   
 #### 6. Threat Model, Known Limitations & Audit Status
@@ -232,13 +237,15 @@ Download the verifiable binaries (Windows 64-bit installer `installer_triple_s.e
 
 👉 **[Download from Releases](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)** *(or via [grouperigaudtech.fr](https://www.grouperigaudtech.fr/telechargement.html))*.
 
-*SHA-256 (`installer_triple_s.exe` — v2.4.0):* `9E4A72C7AFAA5B493F065B80C6DA624111253A8DE99CA4A4971136B34C940CD2`  
-*SHA-256 (`TripleS-Browser-v2.4.0-linux-x64.tar.gz`):* `fd7fb440cf294215a6d5ec1c6da71bf04488830242deb292f4a6867acc5f64ec`
+### Empreintes SHA-256 des binaires
+- `installer_triple_s.exe` : `0375BE1CED27042A10836C7BD2901C777849A35CCC368ACEF2384A65895F55C5`
+- `TripleS-Browser-v2.5.0-linux-amd64.deb` : `0e7bd4a8755036fd20342ed1a17233a10c600d38f7a5c4797ff9f5703f8cb842`
+- `TripleS-Browser-v2.5.0-linux-x64.tar.gz` : `4c8c75f0e59d759fc0309fc26a5ae7b0d784654ee741a6b324049`
 
 *Linux Note (Ubuntu / Wayland):*
 
 ```bash
-tar -xzvf TripleS-Browser-v2.4.0-linux-x64.tar.gz
+tar -xzvf TripleS-Browser-v2.5.0-linux-x64.tar.gz
 cd TripleS-Browser
 QT_QPA_PLATFORM=xcb ./TripleS-Browser
 
