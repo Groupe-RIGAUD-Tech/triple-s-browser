@@ -1,4 +1,4 @@
-﻿import json
+import json
 from pathlib import Path
 import pytest
 
@@ -93,3 +93,41 @@ def test_sss_pack_verify_domaine_et_fichier_intrus(tmp_path: Path):
     )
     assert r_intrus.returncode != 0
     assert "supplementaire" in (r_intrus.stdout + r_intrus.stderr).lower()
+
+def test_sss_pack_domaine_obligatoire_et_min_epoch(tmp_path: Path):
+    import subprocess, sys
+
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "index.html").write_text("<h1>Test Epoch</h1>", encoding="utf-8")
+
+    cle_sk = tmp_path / "client.sk"
+    cle_pk = tmp_path / "client.pk.hex"
+
+    r_pack = subprocess.run(
+        [sys.executable, "sss_pack.py", "pack", "test.sss", str(dist), "--jours", "30", "--epoch", "2", "--cle", str(cle_sk), "--pk", str(cle_pk)],
+        capture_output=True, text=True
+    )
+    assert r_pack.returncode == 0, r_pack.stdout + r_pack.stderr
+
+    # 1. Rejet si --domaine est omis
+    r_no_dom = subprocess.run(
+        [sys.executable, "sss_pack.py", "verify", str(dist), "--pk", str(cle_pk)],
+        capture_output=True, text=True
+    )
+    assert r_no_dom.returncode != 0
+
+    # 2. Rejet si key_epoch (2) < --min-epoch (3) (anti-rollback)
+    r_rollback = subprocess.run(
+        [sys.executable, "sss_pack.py", "verify", str(dist), "--pk", str(cle_pk), "--domaine", "test.sss", "--min-epoch", "3"],
+        capture_output=True, text=True
+    )
+    assert r_rollback.returncode != 0
+    assert "obsolete" in (r_rollback.stdout + r_rollback.stderr).lower()
+
+    # 3. OK si key_epoch (2) >= --min-epoch (2)
+    r_ok = subprocess.run(
+        [sys.executable, "sss_pack.py", "verify", str(dist), "--pk", str(cle_pk), "--domaine", "test.sss", "--min-epoch", "2"],
+        capture_output=True, text=True
+    )
+    assert r_ok.returncode == 0, r_ok.stdout + r_ok.stderr
