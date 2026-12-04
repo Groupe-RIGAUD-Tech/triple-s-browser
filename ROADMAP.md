@@ -82,12 +82,12 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - [x] **2FA UX, Branding & Wayland Polish:** Highlighted 2FA input field in the consent dialog, official branded icon in the Windows installer, Linux x64 `.tar.gz` distribution, and smoother Wayland fallback on Linux.
 
 ### 🚧 v2.5.0 — Native Packaging, Showcase & Admin Session Controls (Next Release)
-- [ ] **Built-in Showcase Portal (`sss://sss.sss`):** Bundled Zero-JS overview, Crisis Cell / PCA, and School/Exam demonstration pages inside the compiled binaries.
+- [x] **Built-in Showcase Portal (`sss://sss.sss`):** Bundled Zero-JS overview, Crisis Cell / PCA, and School/Exam demonstration pages inside the compiled binaries.
 - [ ] **Native Packaging:** `.AppImage` / `.deb` packages for Linux and optional EV code-signing for Windows.
-- [ ] **Optional Admin-Defined Session Duration:** Cookie-less cryptographic session window (e.g. 15 min) configurable by node administrators in private mode to avoid repeated 2FA prompts across tabs while preserving per-request `Ed25519 + ML-DSA-65` signatures.
+- [x] **Optional Admin-Defined Session Duration:** Cookie-less cryptographic session window (e.g. 15 min) configurable by node administrators in private mode to avoid repeated 2FA prompts across tabs while preserving per-request `Ed25519 + ML-DSA-65` signatures.
 
 ### 🛡️ v3.0.0 — Post-Quantum Transport, Hardware & Witnessed Registry
-- [ ] **Post-Quantum Transport Layer (Anti-HNDL):** Integrate **ML-KEM-768** key encapsulation directly into the `sss://` transport layer (port 1965) to protect recorded traffic against *Harvest Now, Decrypt Later* attacks, with zero RSA dependency.
+- [x] **Post-Quantum Transport Layer (Anti-HNDL):** Integrate **ML-KEM-768** key encapsulation directly into the `sss://` transport layer (port 1965) to protect recorded traffic against *Harvest Now, Decrypt Later* attacks, with zero RSA dependency.
 - [ ] **Post-Quantum FIDO2 / CTAP2 USB Key Integration:** Hardware-backed **ML-DSA-65** signatures and **ML-KEM-768** key encapsulation on open-source USB microcontrollers.
 - [ ] **Witnessed Append-Only Registry & Merkle Batching:** Replace monolithic anchoring with an append-only witnessed log (independent checkpoint observers) and Merkle-tree batching to optimize **ML-DSA-65** (3,309-byte) signature storage across replicated nodes.
 - [ ] **Real-World Hardware Benchmarking:** Publish reproducible signing/encapsulation CPU cycle and latency benchmarks for `noeud_sss` servers and USB microcontrollers.
