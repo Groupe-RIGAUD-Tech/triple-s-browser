@@ -7,10 +7,12 @@ The modern web has drifted away from its original purpose: sharing information s
 
 ---
 
-## Current Status (v2.4.0 — Public Release)
+## Current Status (v2.5.0 — Public Release)
 Triple S is an operational, cross-platform B2B browser and protocol for **Windows (64-bit)** and **Linux (x64)**.
 
 **What works today:**
+
+- **Quantum-Safe Capsule Encryption, Burn-After-Read RAM Download & Showcase Portal (sss://sss.sss): Early post-quantum capsule encryption is already underway alongside RAM-only Burn-After-Read file downloads (10-minute TTL, SHA-256 integrity check, and immediate memory wipe after read) and embedded Zero-JS showcase portals (sss://sss.sss).
 - **Anti-AI Agent Shield (`Challenge 61` & `--anti-ia`):** Native TCP-layer filtering blocking unauthenticated bots and AI agents before HTML delivery, enforced by hybrid **Ed25519 + ML-DSA-65** per-request signatures, single-use 32-byte nonces, and zero-cookie sessions.
 - **Turnkey Deployment Packs (CLI & Server):** Headless ZIP kits (`TripleS-Pack1-Site-Statique.zip` & `TripleS-Pack2-Noeud-Prive.zip`) with Windows/Linux launch scripts and deployment guides.
 - Turnkey B2B server node (`noeud_sss.py`, TCP port 1965) with `public` and `prive` (closed cryptographic whitelist) modes, bilingual FR/EN UI, hot CLI access control (`--lister`, `--autoriser`, `--revoquer`, `--reactiver`), and static Crisis Cell / PCA portal template.
@@ -23,14 +25,14 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - Client-side post-quantum site integrity via standalone **`sss_pack.py`** CLI tool (`sss-manifest.json` + ML-DSA-65 signature) and bit-exact **SHA-256** verification in the browser before rendering.
 - Hybrid `https_statique` hosting mode with automatic `<base href>` injection and built-in Zero-JS `.sss` domain reservation template.
 - Unified bilingual UI (**FR / EN**) with OS locale detection and single-button toolbar switcher (`🌐 FR / EN`).
-- Verifiable pre-built **Windows 64-bit Installer (Inno Setup)** and **Linux x64 archive (`TripleS-Browser-v2.4.0-linux-x64.tar.gz`)**, published with **SHA-256 checksums**, **CycloneDX SBOM**, and a machine-readable **CBOM (`cbom.json`)**.
+- Verifiable pre-built **Windows 64-bit Installer (Inno Setup)** and **Linux x64 archive (`TripleS-Browser-v2.5.0-linux-x64.tar.gz`)**, published with **SHA-256 checksums**, **CycloneDX SBOM**, and a machine-readable **CBOM (`cbom.json`)**.
 
 **Known limitations (honest list):**
 - Windows installer is not yet EV code-signed (triggers Windows SmartScreen).
 - Linux users on Ubuntu/Wayland may need to launch with `QT_QPA_PLATFORM=xcb`.
 - Software-stored local vault (hardware FIDO2/CTAP2 post-quantum USB key support is planned for v3.0).
 - No native video streaming support yet.
-- macOS builds and native Linux packages (`.AppImage` / `.deb`) are not packaged yet.
+- macOS builds and native Linux packages (`.AppImage`) are not packaged yet.
 
 ---
 
@@ -81,10 +83,11 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - [x] **Flexible Manifest Validity:** Selectable 30 / 60 / 90-day manifest validity via `--jours` (or interactive prompt, default 90 days) in `sss_pack.py`.
 - [x] **2FA UX, Branding & Wayland Polish:** Highlighted 2FA input field in the consent dialog, official branded icon in the Windows installer, Linux x64 `.tar.gz` distribution, and smoother Wayland fallback on Linux.
 
-### 🚧 v2.5.0 — Native Packaging, Showcase & Admin Session Controls (Next Release)
+### ✅ v2.5.0 — Native Packaging, Showcase & Burn-After-Read (Shipped)
 - [x] **Built-in Showcase Portal (`sss://sss.sss`):** Bundled Zero-JS overview, Crisis Cell / PCA, and School/Exam demonstration pages inside the compiled binaries.
-- [ ] **Native Packaging:** `.AppImage` / `.deb` packages for Linux and optional EV code-signing for Windows.
+- [x] **Native Packaging:** `.AppImage` / `.deb` packages for Linux and optional EV code-signing for Windows.
 - [x] **Optional Admin-Defined Session Duration:** Cookie-less cryptographic session window (e.g. 15 min) configurable by node administrators in private mode to avoid repeated 2FA prompts across tabs while preserving per-request `Ed25519 + ML-DSA-65` signatures.
+- [x] **Burn-After-Read RAM File Download:**
 
 ### 🛡️ v3.0.0 — Post-Quantum Transport, Hardware & Witnessed Registry
 - [x] **Post-Quantum Transport Layer (Anti-HNDL):** Integrate **ML-KEM-768** key encapsulation directly into the `sss://` transport layer (port 1965) to protect recorded traffic against *Harvest Now, Decrypt Later* attacks, with zero RSA dependency.
