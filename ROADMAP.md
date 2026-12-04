@@ -1,5 +1,7 @@
 # 🧭 Vision, Technical Challenges & Roadmap — Triple S (`sss://`)
 
+> **📢 Notice:** Public updates on this repository are paused as of **v2.5.0**. Further development (v3.0+) continues privately. For access, partnership, audit, or B2B deployment inquiries, please contact us at `contact@grouperigaudtech.fr`.
+
 ## Why Triple S Exists
 The modern web has drifted away from its original purpose: sharing information safely. Today, loading a simple corporate page triggers dozens of third-party JavaScript trackers, heavy frameworks, and automated scraping by autonomous AI agents.
 
@@ -12,7 +14,7 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 
 **What works today:**
 
-- **Quantum-Safe Capsule Encryption, Burn-After-Read RAM Download & Showcase Portal (sss://sss.sss): Early post-quantum capsule encryption is already underway alongside RAM-only Burn-After-Read file downloads (10-minute TTL, SHA-256 integrity check, and immediate memory wipe after read) and embedded Zero-JS showcase portals (sss://sss.sss).
+- **Quantum-Safe Capsule Encryption, Burn-After-Read RAM Download & Showcase Portal (`sss://sss.sss`):** Early post-quantum capsule encryption is already underway alongside RAM-only **Burn-After-Read** file downloads (10-minute TTL, **SHA-256** integrity check, and immediate memory wipe after read) and embedded Zero-JS showcase portals (`sss://sss.sss`).
 - **Anti-AI Agent Shield (`Challenge 61` & `--anti-ia`):** Native TCP-layer filtering blocking unauthenticated bots and AI agents before HTML delivery, enforced by hybrid **Ed25519 + ML-DSA-65** per-request signatures, single-use 32-byte nonces, and zero-cookie sessions.
 - **Turnkey Deployment Packs (CLI & Server):** Headless ZIP kits (`TripleS-Pack1-Site-Statique.zip` & `TripleS-Pack2-Noeud-Prive.zip`) with Windows/Linux launch scripts and deployment guides.
 - Turnkey B2B server node (`noeud_sss.py`, TCP port 1965) with `public` and `prive` (closed cryptographic whitelist) modes, bilingual FR/EN UI, hot CLI access control (`--lister`, `--autoriser`, `--revoquer`, `--reactiver`), and static Crisis Cell / PCA portal template.
@@ -25,7 +27,7 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 - Client-side post-quantum site integrity via standalone **`sss_pack.py`** CLI tool (`sss-manifest.json` + ML-DSA-65 signature) and bit-exact **SHA-256** verification in the browser before rendering.
 - Hybrid `https_statique` hosting mode with automatic `<base href>` injection and built-in Zero-JS `.sss` domain reservation template.
 - Unified bilingual UI (**FR / EN**) with OS locale detection and single-button toolbar switcher (`🌐 FR / EN`).
-- Verifiable pre-built **Windows 64-bit Installer (Inno Setup)** and **Linux x64 archive (`TripleS-Browser-v2.5.0-linux-x64.tar.gz`)**, published with **SHA-256 checksums**, **CycloneDX SBOM**, and a machine-readable **CBOM (`cbom.json`)**.
+- Verifiable pre-built **Windows 64-bit Installer (Inno Setup)**, **Debian/Ubuntu package (`TripleS-Browser-v2.5.0-linux-amd64.deb`)**, and **Linux x64 archive (`TripleS-Browser-v2.5.0-linux-x64.tar.gz`)**, published with **SHA-256 checksums**, **CycloneDX SBOM**, and a machine-readable **CBOM (`cbom.json`)**.
 
 **Known limitations (honest list):**
 - Windows installer is not yet EV code-signed (triggers Windows SmartScreen).
@@ -36,7 +38,7 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 
 ---
 
-## Milestones & Delivery History (v1.0.0 → v4.0.0)
+## Milestones & Delivery History (v1.0.0 → v2.5.0)
 
 ### ✅ v1.0.0 — Core Engine & Static Shield (Shipped)
 - [x] **Zero-JS / Zero-Cookie Browser Engine:** Cross-platform PyQt6 desktop client with native script, plugin, and cookie blocking on `sss://`.
@@ -85,20 +87,14 @@ Triple S is an operational, cross-platform B2B browser and protocol for **Window
 
 ### ✅ v2.5.0 — Native Packaging, Showcase & Burn-After-Read (Shipped)
 - [x] **Built-in Showcase Portal (`sss://sss.sss`):** Bundled Zero-JS overview, Crisis Cell / PCA, and School/Exam demonstration pages inside the compiled binaries.
-- [x] **Native Packaging:** `.AppImage` / `.deb` packages for Linux and optional EV code-signing for Windows.
+- [x] **Native Packaging:** Native `.deb` and `.tar.gz` packages for Linux alongside the Windows Inno Setup installer.
 - [x] **Optional Admin-Defined Session Duration:** Cookie-less cryptographic session window (e.g. 15 min) configurable by node administrators in private mode to avoid repeated 2FA prompts across tabs while preserving per-request `Ed25519 + ML-DSA-65` signatures.
-- [x] **Burn-After-Read RAM File Download:**
+- [x] **Burn-After-Read RAM File Download:** RAM-only file retrieval with 10-minute TTL, bit-exact **SHA-256** verification, and immediate memory wipe after read.
 
-### 🛡️ v3.0.0 — Post-Quantum Transport, Hardware & Witnessed Registry
-- [x] **Post-Quantum Transport Layer (Anti-HNDL):** Integrate **ML-KEM-768** key encapsulation directly into the `sss://` transport layer (port 1965) to protect recorded traffic against *Harvest Now, Decrypt Later* attacks, with zero RSA dependency.
-- [ ] **Post-Quantum FIDO2 / CTAP2 USB Key Integration:** Hardware-backed **ML-DSA-65** signatures and **ML-KEM-768** key encapsulation on open-source USB microcontrollers.
-- [ ] **Witnessed Append-Only Registry & Merkle Batching:** Replace monolithic anchoring with an append-only witnessed log (independent checkpoint observers) and Merkle-tree batching to optimize **ML-DSA-65** (3,309-byte) signature storage across replicated nodes.
-- [ ] **Real-World Hardware Benchmarking:** Publish reproducible signing/encapsulation CPU cycle and latency benchmarks for `noeud_sss` servers and USB microcontrollers.
-- [ ] **Multi-Family Crypto-Agility:** Leverage existing `alg` and `key_epoch` envelope fields to support a non-lattice fallback signature scheme (e.g. hash-based SLH-DSA / NIST FIPS 205) alongside ML-DSA-65.
-- [ ] **Ephemeral Sovereign File Transfer (Burn-After-Read):** Zero-knowledge, end-to-end encrypted peer-to-peer document exchange over `noeud_sss` (port 1965 + ML-KEM-768) encrypting both file content and metadata (filenames and extensions hidden behind opaque IDs), with configurable TTL (e.g. 10 min), recipient public-key restriction, and automatic deletion after verified SHA-256 download.
+### 🔒 v3.0.0+ — Private Development
+Further milestones (advanced post-quantum transport, hardware key integration, decentralized anchoring, and high-security B2B/OIV profiles) are now developed privately.
 
-### 🛡️ v4.0.0
-- [ ] **High-Security / CNSA 2.0 Profile:** Optional support for SHA-384, ML-DSA-87, and ML-KEM-1024 via crypto-agility for Defense and Critical Infrastructure (OIV) deployments.
+To discuss the roadmap, request an audit, or explore a B2B deployment, please contact us directly at `contact@grouperigaudtech.fr`.
 
 ---
 
@@ -107,9 +103,8 @@ Contributions, security audits, and architectural critiques are welcome on the f
 
 1. **Safe Media, Strict Image Filtering & Video Without JavaScript:**
    Image parsers can be exploited even without JavaScript (e.g., `libwebp` / CVE-2023-4863). Goal: enforce a strict whitelist of allowed image formats on `sss://`, isolate media decoding, and explore sandboxed static HTML5 `<video>` streams without tracking vectors.
-2. **Post-Quantum Hardware Convergence (v3.0):** Offload **ML-DSA-65** signing and **ML-KEM-768** encapsulation to dedicated hardware USB keys.
-3. **Decentralized Static Replication:** Design a lightweight, signed static-file replication layer where nodes only cache verified HTML/CSS—eliminating malware execution risks.
-4. **Cross-Platform Packaging:** Clean native packages for Linux (`.AppImage` / `.deb`) and macOS, plus reproducible CI builds.
+2. **Decentralized Static Replication:** Design a lightweight, signed static-file replication layer where nodes only cache verified HTML/CSS—eliminating malware execution risks.
+3. **Cross-Platform Packaging:** Clean native packages for Linux (`.AppImage` / `.deb`) and macOS, plus reproducible CI builds.
 
 ---
 
