@@ -8,6 +8,9 @@
 [🇫🇷 Version Française](#-version-française) | [🇬🇧 English Version](#-english-version)
 
 ---
+> **📢 Information / Notice :** Les mises à jour publiques sur ce dépôt sont suspendues à partir de la **v2.5.0**. Le développement se poursuit en privé. Pour toute demande d'accès, de partenariat, d'audit ou de déploiement B2B, merci de nous contacter directement : `contact@grouperigaudtech.fr`.
+>
+> *Public updates on this repository are paused as of **v2.5.0**. Development continues privately. For access, partnership, audit, or B2B deployment inquiries, please contact us directly at `contact@grouperigaudtech.fr`.*
 
 ## 🇫🇷 Version Française
 
@@ -17,7 +20,7 @@
 Contrairement aux navigateurs classiques qui exécutent des milliers de lignes de code dynamique à chaque visite, Triple S applique une règle architecturale stricte : **zéro JavaScript, zéro plugin, zéro cookie et zéro exécutable sur les domaines `sss://`**.
 
 ### Nouveautés & Caractéristiques Clés (V2.5.0)
-- **Téléchargement Burn-After-Read en RAM (TTL 10 min, vérification SHA-256, suppression après lecture), les portails vitrines Zéro-JS embarqués (sss://sss.sss), l'amorce du chiffrement de capsule post-quantique et la durée de session admin sans cookie.
+- **Téléchargement Burn-After-Read en RAM:** (TTL 10 min, vérification SHA-256, suppression après lecture), les portails vitrines Zéro-JS embarqués (sss://sss.sss), l'amorce du chiffrement de capsule post-quantique et la durée de session admin sans cookie.
 - **Bouclier Anti-Agents IA (`Challenge 61` & `--anti-ia`) :** Filtrage natif sur la couche TCP bloquant les robots et agents IA non authentifiés avant toute livraison HTML, par signature hybride **Ed25519 + ML-DSA-65**, nonce unique (32 octets) et session *Zero-Cookie*.
 - **Nœud B2B Clé en Main (`noeud_sss.py`) :** Serveur TCP natif port 1965 avec modes `public` et `prive` (liste blanche cryptographique fermée), interface bilingue FR/EN et révocation/autorisation à chaud en CLI (`--lister`, `--autoriser`, `--revoquer`, `--reactiver`).
 - **Isolation Multi-Onglets, Annuaire & Chaîne de Confiance :** Isolation réseau stricte par onglet, moteur de recherche de disponibilité `.sss` Zéro-JS (`sss://annuaire.sss`) et détail visuel des **10 055 octets** de preuves cryptographiques dans l'`Espace Client`.
@@ -77,8 +80,8 @@ Les signatures reposent sur la canonicalisation stricte **RFC 8785 (JCS)** avec 
 | Enveloppe RFC 8785, `key_epoch` anti-downgrade & outil client `sss_pack.py` | **Implémenté (v2.2)** |
 | Nœud B2B `noeud_sss.py` (liste blanche + CLI), isolation multi-onglets & recherche annuaire Zéro-JS | **Implémenté (v2.3)** |
 | Bouclier Anti-Agents IA (`Challenge 61`, option `--anti-ia`) & inventaire cryptographique CBOM | **Implémenté (v2.4)** |
-|Burn-After-Read en mémoire vive (gardé 10 minutes maximum, vérifié par empreinte SHA-256 et effacé aussitôt après lecture), le début du chiffrement de capsule post-quantique et la durée de session administrateur sans cookie | **Implémenté (v2.5)** |
-| Transport natif hybride ML-KEM-768, clé matérielle FIDO2 PQC & ancrage décentralisé | **Prévu (v3.0)** |
+| Burn-After-Read en RAM (TTL 10 min, SHA-256, effacement immédiat), portails vitrines `sss://sss.sss`, session admin sans cookie & amorce du chiffrement de capsule post-quantique | **Implémenté (v2.5)** |
+| Évolutions majeures (transport post-quantique avancé, intégration matérielle & déploiements dédiés) | **Développement privé (sur contact)** |
 
 #### 6. Modèle de menaces, limites connues & audit
 Ce que Triple S réduit drastiquement : attaques XSS/CSRF, pistage tiers, vol de mots de passe, falsification du registre ou altération silencieuse d'un site statique.
@@ -94,11 +97,11 @@ v2.2 : Enveloppes RFC 8785, protection anti-downgrade (key_epoch), outil client 
 
 v2.3 : Nœud B2B `noeud_sss.py` (mode privé liste blanche & gestion CLI), isolation multi-onglets, recherche de disponibilité Zéro-JS et détail de la chaîne de confiance (10 055 octets).
 
-v2.4 (Actuelle) : Bouclier Anti-Agents IA (Challenge 61 TCP + option `--anti-ia`), mise à jour intégrée avec vérification SHA-256 locale, inventaire cryptographique CBOM (`cbom.json`), installeur Windows avec icône officielle et archive Linux x64.
+v2.4 : Bouclier Anti-Agents IA (Challenge 61 TCP + option `--anti-ia`), mise à jour intégrée avec vérification SHA-256 locale, inventaire cryptographique CBOM (`cbom.json`), installeur Windows avec icône officielle et archive Linux x64.
 
-v2.5 : Durée de session définie par l'administrateur et packaging natif Linux (`.AppImage` / `.deb`).
+v2.5 (Dernière version publique) : Portails vitrines Zéro-JS (`sss://sss.sss`), téléchargement Burn-After-Read en RAM (TTL 10 min, SHA-256), durée de session administrateur sans cookie, amorce du chiffrement de capsule post-quantique et paquets Linux (`.deb` / `.tar.gz`).
 
-v3.0 : Transport natif hybride ML-KEM-768, clé matérielle USB FIDO2/CTAP2 post-quantique, réplication décentralisée de nœuds statiques et ancrage cryptographique du registre .sss.
+**Suite du développement (v3.0+) :** Les prochaines évolutions sont désormais développées en privé. Pour découvrir la continuité du projet ou discuter d'un déploiement, contactez-nous à `contact@grouperigaudtech.fr`.
 
 ### Téléchargement & Installation
 Téléchargez les binaires vérifiés (installeur Windows 64-bit `installer_triple_s.exe` et archive Linux x64 `TripleS-Browser-v2.5.0-linux-x64.tar.gz`, avec empreintes SHA-256 et CBOM/SBOM) :  
@@ -111,7 +114,7 @@ Téléchargez les binaires vérifiés (installeur Windows 64-bit `installer_trip
 
 *Note Linux (Ubuntu / Wayland) :*
 ```bash
-tar -xzvf TripleS-Browser-v2.4.0-linux-x64.tar.gz
+tar -xzvf TripleS-Browser-v2.5.0-linux-x64.tar.gz
 cd TripleS-Browser
 QT_QPA_PLATFORM=xcb ./TripleS-Browser
 
@@ -137,7 +140,9 @@ Ce projet est distribué sous licence **Source-Available** (voir le fichier [`LI
 
 Unlike conventional browsers that execute complex dynamic code on every page load, Triple S enforces a strict architectural rule: **zero JavaScript, zero plugins, zero cookies, and zero executables on `sss://` domains**.
 
-### Core Features (V2.4.0)
+### Core Features (V2.5.0)
+
+- **Showcase Portals (`sss://sss.sss`), RAM Burn-After-Read & Cookieless Admin Session:** Bundled Zero-JS showcase portals, RAM-only Burn-After-Read file downloads (10-min TTL, SHA-256 integrity check, immediate memory wipe), early post-quantum capsule encryption, and administrator-defined cookieless session duration.
 
 - **Anti-AI Agent Shield (`Challenge 61` & `--anti-ia`):** Native TCP-layer filtering blocking unauthenticated bots and AI agents before HTML delivery, enforced by hybrid **Ed25519 + ML-DSA-65** signatures, single-use 32-byte nonces, and zero-cookie sessions.
 
@@ -208,8 +213,8 @@ Signatures use strict RFC 8785 (JCS) canonicalization with domain separation and
 | RFC 8785 envelope, anti-downgrade `key_epoch` & client `sss_pack.py` tool | **Implemented (v2.2)** |
 | Turnkey B2B node (`noeud_sss.py`), multi-tab isolation & Zero-JS directory search | **Implemented (v2.3)** |
 | Anti-AI Agent Shield (`Challenge 61`, `--anti-ia` flag) & CBOM inventory | **Implemented (v2.4)** |
-|In-memory Burn-After-Read (retained for a maximum of 10 minutes, verified via SHA-256 hash, and wiped immediately after reading), the start of post-quantum capsule encryption, and cookieless administrator session duration|**Implémenté (v2.5)** |
-| Native hybrid ML-KEM-768 transport, PQC FIDO2 USB key & decentralized anchoring | **Planned (v3.0)** |
+| In-memory Burn-After-Read (10-min TTL, SHA-256, immediate wipe), `sss://sss.sss` showcase portals, cookieless admin session & early post-quantum capsule encryption | **Implemented (v2.5)** |
+| Next-generation releases (advanced post-quantum transport, hardware integration & dedicated B2B deployments) | **Private development (on request)** |
   
 #### 6. Threat Model, Known Limitations & Audit Status
 Mitigated threats: XSS/CSRF attacks, third-party tracking, password reuse/theft, registry tampering, and silent defacement of static sites.
@@ -225,19 +230,19 @@ v2.2 : RFC 8785 signed envelopes, anti-downgrade key_epoch checks, standalone ss
 
 v2.3: Turnkey B2B node (`noeud_sss.py` private whitelist & hot CLI), multi-tab isolation, Zero-JS directory availability search, and 10,055-byte Chain of Trust UX.
 
-v2.4 (Current): Anti-AI Agent Shield (TCP Challenge 61 + `--anti-ia` flag), in-app verified updater with local SHA-256 check, Cryptographic Bill of Materials (`cbom.json`), Windows installer with official icon, and Linux x64 archive.
+v2.4: Anti-AI Agent Shield (TCP Challenge 61 + `--anti-ia` flag), in-app verified updater with local SHA-256 check, Cryptographic Bill of Materials (`cbom.json`), Windows installer with official icon, and Linux x64 archive.
 
-v2.5: Admin-defined session duration and native Linux packaging (`.AppImage` / `.deb`).
+v2.5 (Latest Public Release): Bundled Zero-JS showcase portals (`sss://sss.sss`), RAM-only Burn-After-Read downloads (10-min TTL, SHA-256), cookieless admin session duration, early post-quantum capsule encryption, and native Linux packages (`.deb` / `.tar.gz`).
 
-v3.0: Native hybrid ML-KEM-768 transport, post-quantum FIDO2/CTAP2 hardware USB key integration, decentralized static node replication, and cryptographic registry anchoring.
+**Next Steps (v3.0+):** Further development is now conducted privately. To learn more about the roadmap or discuss a B2B deployment, please contact us at `contact@grouperigaudtech.fr`.
 
 ### Download & Installation
 
-Download the verifiable binaries (Windows 64-bit installer `installer_triple_s.exe` & Linux x64 archive `TripleS-Browser-v2.4.0-linux-x64.tar.gz`, with SHA-256 checksums and CBOM/SBOM):
+Download the verifiable binaries (Windows 64-bit installer `installer_triple_s.exe` & Linux x64 archive `TripleS-Browser-v2.5.0-linux-x64.tar.gz`, with SHA-256 checksums and CBOM/SBOM):
 
 👉 **[Download from Releases](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)** *(or via [grouperigaudtech.fr](https://www.grouperigaudtech.fr/telechargement.html))*.
 
-### Empreintes SHA-256 des binaires
+### Binary SHA-256 Checksums
 - `installer_triple_s.exe` : `0375BE1CED27042A10836C7BD2901C777849A35CCC368ACEF2384A65895F55C5`
 - `TripleS-Browser-v2.5.0-linux-amd64.deb` : `0e7bd4a8755036fd20342ed1a17233a10c600d38f7a5c4797ff9f5703f8cb842`
 - `TripleS-Browser-v2.5.0-linux-x64.tar.gz` : `4c8c75f0e59d759fc0309fc26a5ae7b0d784654ee741a6b324049`
