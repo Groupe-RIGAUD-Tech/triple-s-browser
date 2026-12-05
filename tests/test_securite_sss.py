@@ -131,3 +131,90 @@ def test_sss_pack_domaine_obligatoire_et_min_epoch(tmp_path: Path):
         capture_output=True, text=True
     )
     assert r_ok.returncode == 0, r_ok.stdout + r_ok.stderr
+
+def test_anti_rollback_persistance_et_rejet(tmp_path: Path):
+    import sss_anti_rollback as ar
+
+    fichier_etat = tmp_path / "epochs.json"
+
+    # 1. Premiere visite en epoque 2 -> acceptee et enregistree
+    assert ar.verifier_et_enregistrer_epoch("clinique.sss", 2, chemin=fichier_etat) == 2
+    assert ar.charger_epochs(fichier_etat)["clinique.sss"] == 2
+
+    # 2. Meme epoque 2 -> acceptee
+    assert ar.verifier_et_enregistrer_epoch("clinique.sss", 2, chemin=fichier_etat) == 2
+
+    # 3. Retour arriere vers epoque 1 -> rejete (anti-rollback)
+    with pytest.raises(ValueError, match="anti-rollback"):
+        ar.verifier_et_enregistrer_epoch("clinique.sss", 1, chemin=fichier_etat)
+
+    # 4. Montee en epoque 3 -> acceptee et persistee
+    assert ar.verifier_et_enregistrer_epoch("clinique.sss", 3, chemin=fichier_etat) == 3
+    with pytest.raises(ValueError, match="anti-rollback"):
+        ar.verifier_et_enregistrer_epoch("clinique.sss", 2, chemin=fichier_etat)
+
+
+def test_anti_rollback_fichier_corrompu_refuse(tmp_path: Path):
+    import sss_anti_rollback as ar
+
+    fichier_etat = tmp_path / "epochs.json"
+    fichier_etat.write_text("{json_casse", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="corrompu"):
+        ar.verifier_et_enregistrer_epoch("clinique.sss", 1, chemin=fichier_etat)
+
+def test_signer_registre_validation_coffre():
+    import base64
+    from dilithium_py.ml_dsa import ML_DSA_65
+    import signer_registre as sr
+
+    _, sk = ML_DSA_65.keygen()
+    valide = {"alg": "ML-DSA-65", "key_epoch": sr.KEY_EPOCH_ACTUELLE, "sk_b64": base64.b64encode(sk).decode("ascii")}
+    assert sr.valider_coffre_registre(valide) == sk
+
+    with pytest.raises(ValueError, match="Algorithme"):
+        sr.valider_coffre_registre({**valide, "alg": "Ed25519"})
+
+    with pytest.raises(ValueError, match="key_epoch"):
+        sr.valider_coffre_registre({**valide, "key_epoch": sr.KEY_EPOCH_ACTUELLE + 1})
+
+    with pytest.raises(ValueError, match="Taille"):
+        sr.valider_coffre_registre({**valide, "sk_b64": base64.b64encode(b"trop_court").decode("ascii")})
+
+
+def test_envelope_registre_signature_et_rollback():
+    from dilithium_py.ml_dsa import ML_DSA_65
+    import sss_envelope as env
+
+    pk, sk = ML_DSA_65.keygen()
+    registre = {"clinique.sss": {"url": "http://127.0.0.1:8080", "pk": pk.hex()}}
+
+    enveloppe = env.create_signed_envelope(
+        registre,
+        key_epoch=2,
+        sign_fn=lambda data: ML_DSA_65.sign(sk, data).hex(),
+    )
+    verify_fn = lambda pub, data, sig_hex: ML_DSA_65.verify(pub, data, bytes.fromhex(sig_hex))
+
+    assert env.verify_signed_envelope(registre, enveloppe, {2: pk}, min_allowed_epoch=2, verify_fn=verify_fn) is True
+    with pytest.raises(ValueError, match="refus"):
+        env.verify_signed_envelope(registre, enveloppe, {2: pk}, min_allowed_epoch=3, verify_fn=verify_fn)
+
+    registre_altere = {"clinique.sss": {"url": "http://attaquant.local", "pk": pk.hex()}}
+    try:
+        res_altere = env.verify_signed_envelope(registre_altere, enveloppe, {2: pk}, min_allowed_epoch=2, verify_fn=verify_fn)
+        assert res_altere is False
+    except ValueError:
+        pass
+
+
+def test_totp_valide_invalide_et_hors_fenetre():
+    import sss_auth as auth
+
+    secret = auth.generer_secret_totp()
+    ts = 1_700_000_000
+    code = auth.calculer_code_totp(secret, timestamp=ts)
+
+    assert auth.verifier_code_totp(secret, code, timestamp=ts) is True
+    assert auth.verifier_code_totp(secret, "000000" if code != "000000" else "999999", timestamp=ts) is False
+    assert auth.verifier_code_totp(secret, code, timestamp=ts + 120) is False
