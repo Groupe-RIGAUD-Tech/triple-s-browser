@@ -1,3 +1,4 @@
+[![Triple S Security CI](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/actions/workflows/ci.yml/badge.svg)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/actions/workflows/ci.yml)
 # 🛡️ Triple S Browser (`sss://`) — Sovereign Static Web & Post-Quantum Identity
 
 [![Version](https://img.shields.io/badge/Version-2.5.0-D4AF37?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
