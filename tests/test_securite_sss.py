@@ -277,3 +277,21 @@ def test_auth_hybride_ed25519_mldsa65_et_anti_rejeu(tmp_path: Path):
 
         # 4. Defi expire -> refuse
         assert auth.verifier_signature(pubs, sigs, msg, expires=expires, maintenant=expires + 1) is False
+
+def test_nonces_concurrence_multithread(tmp_path: Path):
+    from concurrent.futures import ThreadPoolExecutor
+    from sss_nonces import GestionnaireNonces
+
+    ts = 1_700_000_000
+    with GestionnaireNonces(tmp_path / "nonces_threads.db") as store:
+        nonce, _ = store.emettre(duree_secondes=60, maintenant=ts)
+
+        def tenter(_):
+            return store.consommer(nonce, maintenant=ts + 1)
+
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            resultats = list(pool.map(tenter, range(10)))
+
+        # Un seul thread sur 10 doit reussir a consommer le nonce
+        assert resultats.count(True) == 1
+        assert resultats.count(False) == 9
