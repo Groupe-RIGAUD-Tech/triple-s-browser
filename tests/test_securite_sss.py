@@ -218,3 +218,62 @@ def test_totp_valide_invalide_et_hors_fenetre():
     assert auth.verifier_code_totp(secret, code, timestamp=ts) is True
     assert auth.verifier_code_totp(secret, "000000" if code != "000000" else "999999", timestamp=ts) is False
     assert auth.verifier_code_totp(secret, code, timestamp=ts + 120) is False
+
+def test_nonces_consommation_unique_et_anti_rejeu(tmp_path: Path):
+    from sss_nonces import GestionnaireNonces
+
+    db_path = tmp_path / "nonces.db"
+    ts = 1_700_000_000
+
+    with GestionnaireNonces(db_path) as store:
+        nonce, expires = store.emettre(duree_secondes=60, maintenant=ts)
+        assert len(nonce) == 32
+        assert expires == ts + 60
+
+        # 1. Premiere consommation -> OK
+        assert store.consommer(nonce, maintenant=ts + 10) is True
+        # 2. Rejeu immediat -> bloque
+        assert store.consommer(nonce, maintenant=ts + 11) is False
+        # 3. Nonce inconnu -> bloque
+        assert store.consommer(b"\x01" * 32, maintenant=ts + 11) is False
+
+
+def test_nonces_rejet_apres_expiration(tmp_path: Path):
+    from sss_nonces import GestionnaireNonces
+
+    db_path = tmp_path / "nonces_exp.db"
+    ts = 1_700_000_000
+
+    with GestionnaireNonces(db_path) as store:
+        nonce, _ = store.emettre(duree_secondes=30, maintenant=ts)
+        assert store.consommer(nonce, maintenant=ts + 31) is False
+
+
+def test_auth_hybride_ed25519_mldsa65_et_anti_rejeu(tmp_path: Path):
+    import os
+    import sss_auth as auth
+    from sss_nonces import GestionnaireNonces
+
+    master = os.urandom(32)
+    origin = "sss://clinique.sss"
+    pubs = auth.cles_publiques_site(master, origin)
+    ts = 1_700_000_000
+
+    with GestionnaireNonces(tmp_path / "auth_nonces.db") as store:
+        nonce, expires = store.emettre(duree_secondes=60, maintenant=ts)
+        msg = auth.construire_message(origin, "login", nonce, expires)
+        sigs = auth.signer_defi(master, origin, msg)
+
+        # 1. Signature hybride valide + consommation du nonce -> OK
+        assert auth.verifier_signature(pubs, sigs, msg, expires=expires, maintenant=ts + 5) is True
+        assert store.consommer(nonce, maintenant=ts + 5) is True
+
+        # 2. Rejeu de la meme requete valide -> refuse par le gestionnaire de nonces
+        assert store.consommer(nonce, maintenant=ts + 6) is False
+
+        # 3. Alteration d'une seule des deux signatures -> refuse
+        sig_ed_cassee = (bytes([sigs[0][0] ^ 0xFF]) + sigs[0][1:], sigs[1])
+        assert auth.verifier_signature(pubs, sig_ed_cassee, msg, expires=expires, maintenant=ts + 5) is False
+
+        # 4. Defi expire -> refuse
+        assert auth.verifier_signature(pubs, sigs, msg, expires=expires, maintenant=expires + 1) is False
