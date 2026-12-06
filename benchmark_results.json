@@ -1,7 +1,7 @@
 {
   "machine": "AMD64",
   "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
-  "os": "Windows 10",
+  "os": "Windows 11",
   "python": "3.11.9",
   "results": [
     {
