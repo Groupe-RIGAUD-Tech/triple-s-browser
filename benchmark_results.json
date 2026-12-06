@@ -1,0 +1,35 @@
+{
+  "machine": "AMD64",
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "os": "Windows 10",
+  "python": "3.11.9",
+  "results": [
+    {
+      "alg": "Ed25519 (classique)",
+      "iterations": 50,
+      "pk_bytes": 32,
+      "sig_bytes": 64,
+      "keygen_ms": 0.019,
+      "sign_ms": 0.019,
+      "verify_ms": 0.051
+    },
+    {
+      "alg": "ML-DSA-65 (FIPS 204)",
+      "iterations": 30,
+      "pk_bytes": 1952,
+      "sig_bytes": 3309,
+      "keygen_ms": 4.617,
+      "sign_ms": 19.075,
+      "verify_ms": 5.212
+    },
+    {
+      "alg": "SLH-DSA-SHA2-128f (FIPS 205)",
+      "iterations": 5,
+      "pk_bytes": 32,
+      "sig_bytes": 17088,
+      "keygen_ms": 5.003,
+      "sign_ms": 60.412,
+      "verify_ms": 3.665
+    }
+  ]
+}
