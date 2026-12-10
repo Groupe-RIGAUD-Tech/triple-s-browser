@@ -9,9 +9,15 @@
 [🇫🇷 Version Française](#-version-française) | [🇬🇧 English Version](#-english-version)
 
 ---
-> **📢 Information / Notice :** Les mises à jour publiques sur ce dépôt sont suspendues à partir de la **v2.5.0**. Le développement se poursuit en privé. Pour toute demande d'accès, de partenariat, d'audit ou de déploiement B2B, merci de nous contacter directement : `contact@grouperigaudtech.fr`.
+> **📢 Information / Notice :** Les binaires publics sur ce dépôt sont figés à la **v2.5.0**, tandis que le développement actif se poursuit désormais en privé (**v2.7.0** : Nœud Privé autonome, console d'administration Zéro-JS et messagerie post-quantique hybride `X25519 + ML-KEM-768` en RAM).
+> **Chercheurs en cryptographie, auditeurs sécurité & organisations critiques :** revue d'architecture sous **accord de confidentialité (NDA)** et démonstration en direct disponibles sur demande : `contact@grouperigaudtech.fr`.
 >
-> *Public updates on this repository are paused as of **v2.5.0**. Development continues privately. For access, partnership, audit, or B2B deployment inquiries, please contact us directly at `contact@grouperigaudtech.fr`.*
+> *Public binaries on this repository are frozen at **v2.5.0**, while active development continues privately (**v2.7.0**: Autonomous Private Node, Zero-JS admin console, and in-memory hybrid post-quantum messaging `X25519 + ML-KEM-768`).*
+> ***Cryptography researchers, security auditors & critical organizations:** architecture review under **Non-Disclosure Agreement (NDA)** and live demonstrations available upon request: `contact@grouperigaudtech.fr`.*
+
+<p align="center">
+  <img src="docs/images/triple-s-browser-v2.7.png" alt="Triple S Browser v2.7.0 — Interface Zéro-JS & Identité Post-Quantique" width="880">
+</p>
 
 ## 🇫🇷 Version Française
 
@@ -92,6 +98,7 @@ Limites actuelles : le transport natif port 1965 n'est pas encore chiffré en ML
 Audit externe : aucun audit cryptographique tiers indépendant n'a encore été réalisé. Le code est publié en Source-Available précisément pour permettre la revue publique et préparer un futur audit externe.
 
 ### Feuille de Route (Roadmap)
+
 v2.1 : Registre signé ML-DSA-65, QR Code 2FA hors-ligne, installeur Windows dédié et publication du SBOM CycloneDX.
 
 v2.2 : Enveloppes RFC 8785, protection anti-downgrade (key_epoch), outil client sss_pack.py et vérification d'intégrité sss-manifest.json.
@@ -102,7 +109,7 @@ v2.4 : Bouclier Anti-Agents IA (Challenge 61 TCP + option `--anti-ia`), mise à 
 
 v2.5 (Dernière version publique) : Portails vitrines Zéro-JS (`sss://sss.sss`), téléchargement Burn-After-Read en RAM (TTL 10 min, SHA-256), durée de session administrateur sans cookie, amorce du chiffrement de capsule post-quantique et paquets Linux (`.deb` / `.tar.gz`).
 
-**Suite du développement (v3.0+) :** Les prochaines évolutions sont désormais développées en privé. Pour découvrir la continuité du projet ou discuter d'un déploiement, contactez-nous à `contact@grouperigaudtech.fr`.
+**Suite du développement privé (v2.6.0 – v2.7.0+) :** Les versions récentes intègrent désormais un **Nœud Privé autonome** (console locale Zéro-JS, topologie dynamique, liste blanche `ML-DSA-65`) ainsi qu'une **messagerie post-quantique hybride** (`X25519 + ML-KEM-768` + `AES-256-GCM`) en mémoire RAM (*Burn-After-Read*) déployable sur serveur dédié ou réseau interne isolé. Pour une démonstration en direct, un audit cryptographique sous NDA ou un déploiement B2B, contactez-nous à `contact@grouperigaudtech.fr`.
 
 ### Téléchargement & Installation
 Téléchargez les binaires vérifiés (installeur Windows 64-bit `installer_triple_s.exe` et archive Linux x64 `TripleS-Browser-v2.5.0-linux-x64.tar.gz`, avec empreintes SHA-256 et CBOM/SBOM) :  
@@ -235,7 +242,7 @@ v2.4: Anti-AI Agent Shield (TCP Challenge 61 + `--anti-ia` flag), in-app verifie
 
 v2.5 (Latest Public Release): Bundled Zero-JS showcase portals (`sss://sss.sss`), RAM-only Burn-After-Read downloads (10-min TTL, SHA-256), cookieless admin session duration, early post-quantum capsule encryption, and native Linux packages (`.deb` / `.tar.gz`).
 
-**Next Steps (v3.0+):** Further development is now conducted privately. To learn more about the roadmap or discuss a B2B deployment, please contact us at `contact@grouperigaudtech.fr`.
+**Private Development Continuity (v2.6.0 – v2.7.0+):** Recent private releases include an **Autonomous Private Node** (Zero-JS local admin console, dynamic network topology, `ML-DSA-65` whitelist) and **hybrid post-quantum messaging** (`X25519 + ML-KEM-768` + `AES-256-GCM`) stored strictly in RAM (*Burn-After-Read*) for dedicated VPS or air-gapped LAN deployments. For a live demonstration, cryptographic review under NDA, or B2B deployment, contact us at `contact@grouperigaudtech.fr`.
 
 ### Download & Installation
 
