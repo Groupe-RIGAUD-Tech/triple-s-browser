@@ -1,7 +1,7 @@
 [![Triple S Security CI](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/actions/workflows/ci.yml/badge.svg)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/actions/workflows/ci.yml)
 # 🛡️ Triple S Browser (`sss://`) — Sovereign Static Web & Post-Quantum Identity
 
-[![Version](https://img.shields.io/badge/Version-2.5.0-D4AF37?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
+[![Version](https://img.shields.io/badge/Version-2.7.0-D4AF37?style=for-the-badge)](https://grouperigaudtech.fr/#triple-s)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20(64--bit)-202124?style=for-the-badge)](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)
 [![Security](https://img.shields.io/badge/Security-Zero--JS%20%7C%20Ed25519%20%2B%20ML--DSA--65-D4AF37?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/License-Source--Available-1e293b?style=for-the-badge)](LICENSE)
@@ -9,11 +9,11 @@
 [🇫🇷 Version Française](#-version-française) | [🇬🇧 English Version](#-english-version)
 
 ---
-> **📢 Information / Notice :** Les binaires publics sur ce dépôt sont figés à la **v2.5.0**, tandis que le développement actif se poursuit désormais en privé (**v2.7.0** : Nœud Privé autonome, console d'administration Zéro-JS et messagerie post-quantique hybride `X25519 + ML-KEM-768` en RAM).
-> **Chercheurs en cryptographie, auditeurs sécurité & organisations critiques :** revue d'architecture sous **accord de confidentialité (NDA)** et démonstration en direct disponibles sur demande : `contact@grouperigaudtech.fr`.
+> **📢 Information / Notice :** Le code source public sur ce dépôt est figé à la **v2.5.0** (archive de transparence). La **dernière version compilée (v2.7.0 — Windows & Linux)**, accompagnée des empreintes **SHA-256**, du **CBOM** et des **SBOM**, est disponible sur 👉 **[grouperigaudtech.fr/#triple-s](https://grouperigaudtech.fr/#triple-s)**.
+> **Chercheurs en cryptographie, auditeurs sécurité & organisations critiques :** revue d'architecture sous **accord de confidentialité (NDA)** et démonstration en direct (Nœud Privé autonome, console Zéro-JS, messagerie post-quantique `X25519 + ML-KEM-768` en RAM) sur demande : `contact@grouperigaudtech.fr`.
 >
-> *Public binaries on this repository are frozen at **v2.5.0**, while active development continues privately (**v2.7.0**: Autonomous Private Node, Zero-JS admin console, and in-memory hybrid post-quantum messaging `X25519 + ML-KEM-768`).*
-> ***Cryptography researchers, security auditors & critical organizations:** architecture review under **Non-Disclosure Agreement (NDA)** and live demonstrations available upon request: `contact@grouperigaudtech.fr`.*
+> *Public source code on this repository is frozen at **v2.5.0** (transparency archive). The **latest compiled release (v2.7.0 — Windows & Linux)** with **SHA-256** checksums, **CBOM**, and **SBOM** is available at 👉 **[grouperigaudtech.fr/#triple-s](https://grouperigaudtech.fr/#triple-s)**.*
+> ***Cryptography researchers, security auditors & critical organizations:** architecture review under **NDA** and live demonstrations (Autonomous Private Node, Zero-JS admin console, in-memory `X25519 + ML-KEM-768` messaging) available upon request: `contact@grouperigaudtech.fr`.*
 
 <p align="center">
   <img src="docs/images/triple-s-browser-v2.7.png" alt="Triple S Browser v2.7.0 — Interface Zéro-JS & Identité Post-Quantique" width="880">
@@ -112,10 +112,11 @@ v2.5 (Dernière version publique) : Portails vitrines Zéro-JS (`sss://sss.sss`)
 **Suite du développement privé (v2.6.0 – v2.7.0+) :** Les versions récentes intègrent désormais un **Nœud Privé autonome** (console locale Zéro-JS, topologie dynamique, liste blanche `ML-DSA-65`) ainsi qu'une **messagerie post-quantique hybride** (`X25519 + ML-KEM-768` + `AES-256-GCM`) en mémoire RAM (*Burn-After-Read*) déployable sur serveur dédié ou réseau interne isolé. Pour une démonstration en direct, un audit cryptographique sous NDA ou un déploiement B2B, contactez-nous à `contact@grouperigaudtech.fr`.
 
 ### Téléchargement & Installation
-Téléchargez les binaires vérifiés (installeur Windows 64-bit `installer_triple_s.exe` et archive Linux x64 `TripleS-Browser-v2.5.0-linux-x64.tar.gz`, avec empreintes SHA-256 et CBOM/SBOM) :  
-👉 **[Télécharger via l'onglet Releases](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)** *(ou sur [grouperigaudtech.fr](https://www.grouperigaudtech.fr/telechargement.html))*.
+Téléchargez la **dernière version (v2.7.0)** — installateur Windows 64-bit, archive Linux `x86_64`, empreintes SHA-256, CBOM et SBOM :  
+👉 **[Télécharger Triple S v2.7.0 sur grouperigaudtech.fr](https://grouperigaudtech.fr/#triple-s)**  
+*(Les archives jusqu'à la v2.5.0 restent consultables dans l'[onglet Releases](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)).*
 
-### Empreintes SHA-256 des binaires
+### Empreintes SHA-256 (Archive v2.5.0 sur GitHub)
 - `installer_triple_s.exe` : `0375BE1CED27042A10836C7BD2901C777849A35CCC368ACEF2384A65895F55C5`
 - `TripleS-Browser-v2.5.0-linux-amd64.deb` : `0e7bd4a8755036fd20342ed1a17233a10c600d38f7a5c4797ff9f5703f8cb842`
 - `TripleS-Browser-v2.5.0-linux-x64.tar.gz` : `4c8c75f0e59d759fc0309fc26a5ae7b0d784654ee741a6b324049`
@@ -245,12 +246,11 @@ v2.5 (Latest Public Release): Bundled Zero-JS showcase portals (`sss://sss.sss`)
 **Private Development Continuity (v2.6.0 – v2.7.0+):** Recent private releases include an **Autonomous Private Node** (Zero-JS local admin console, dynamic network topology, `ML-DSA-65` whitelist) and **hybrid post-quantum messaging** (`X25519 + ML-KEM-768` + `AES-256-GCM`) stored strictly in RAM (*Burn-After-Read*) for dedicated VPS or air-gapped LAN deployments. For a live demonstration, cryptographic review under NDA, or B2B deployment, contact us at `contact@grouperigaudtech.fr`.
 
 ### Download & Installation
+Download the **latest release (v2.7.0)** — Windows 64-bit installer, Linux `x86_64` archive, SHA-256 checksums, CBOM, and SBOM:  
+👉 **[Download Triple S v2.7.0 on grouperigaudtech.fr](https://grouperigaudtech.fr/#triple-s)**  
+*(Legacy archives up to v2.5.0 remain available in the [Releases tab](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)).*
 
-Download the verifiable binaries (Windows 64-bit installer `installer_triple_s.exe` & Linux x64 archive `TripleS-Browser-v2.5.0-linux-x64.tar.gz`, with SHA-256 checksums and CBOM/SBOM):
-
-👉 **[Download from Releases](https://github.com/Groupe-RIGAUD-Tech/triple-s-browser/releases)** *(or via [grouperigaudtech.fr](https://www.grouperigaudtech.fr/telechargement.html))*.
-
-### Binary SHA-256 Checksums
+### Binary SHA-256 Checksums (v2.5.0 GitHub Archive)
 - `installer_triple_s.exe` : `0375BE1CED27042A10836C7BD2901C777849A35CCC368ACEF2384A65895F55C5`
 - `TripleS-Browser-v2.5.0-linux-amd64.deb` : `0e7bd4a8755036fd20342ed1a17233a10c600d38f7a5c4797ff9f5703f8cb842`
 - `TripleS-Browser-v2.5.0-linux-x64.tar.gz` : `4c8c75f0e59d759fc0309fc26a5ae7b0d784654ee741a6b324049`
